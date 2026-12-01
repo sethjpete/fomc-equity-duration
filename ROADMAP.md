@@ -170,6 +170,11 @@ adds daily CRSP closes. VW buy-and-hold portfolios (`make horizons`,
       0.21, hit 57%), FF5 + Mom alpha 0.47% (t 0.6); net of 40bp 0.24%. 0c -> 5 is flat.
       Best in 2003-07 (alpha t 1.7, 35 meetings). The day-1 drift is mostly priced by the
       day-0 close; what is left over 20 days is too noisy to trade.
+- [x] Variants (Seth, 2026-12-01; `make variants`, `results/tables/m5_trade_variants.md`):
+      entry at the day-0 close or the 40-minute mark, holds 5/10/20, sign / size-scaled /
+      top-third surprises, B/M 10-1 and a real-time industry hi-lo trade. **All 36 fail:**
+      no |alpha t| above 1.96 (best 1.6, B/M from the 40-min mark, top third or scaled), and
+      none consistent across subperiods. The industry trade is flat everywhere.
 - **Check:** one strategy table in `results/tables/`
 
 ## M6. Robustness (simplified 2026-12-01)
