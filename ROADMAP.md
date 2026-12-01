@@ -118,9 +118,17 @@ Tick boxes as work lands; open a GitHub issue per bullet when someone picks it u
       industry intercepts, se clustered by meeting, robustness set. Reports the share of the
       cross-industry duration spread the characteristics explain, and the out-of-sample
       check below. Characteristics only (Seth, 2026-12-01: no industry-history predictor).
-      Results: pending the run on Seth's Mac.
-- **Check:** out-of-sample (expanding window, first fit after 24 meetings), the day-0
-  duration of the top-minus-bottom quintile of fitted D is positive and significant.
+      Results (2026-11-30, `results/tables/m3_char_model.md`): **characteristics do not
+      predict FOMC duration.** No coefficient is significant in the full sample (B/M 0.6,
+      se 0.5; only B/M in 2008-23, 1.0, se 0.5); signs flip across the robustness set.
+      They explain 7% of the cross-industry variance of D against a 63% ceiling (Gold alone
+      misses by +8.9 years).
+- **Check failed:** out of sample (138 meetings, 2006-09 to 2023-12) the fitted-D quintiles
+  are flat; Q5-Q1 = -0.3 (0.3), and -0.9 to +0.7 across the robustness set, although the
+  predicted spread is 1.9. Consequence: M4/M5 use the B/M 10-1 spread directly (its signal
+  is post-window drift, not 40-minute duration), and the paper reports this as a negative
+  result: FOMC-day duration is an industry (commodity / cyclical) exposure, not a
+  characteristic one.
 - Dropped in the simplification (2026-12-01): stock-level panel, industry-neutral variant.
 
 ## M4. Horizon durations D(h) (headline)
