@@ -152,22 +152,31 @@ adds daily CRSP closes. VW buy-and-hold portfolios (`make horizons`,
     at h = 20 (-9.9, se 4.2 with factors). Small stocks react late, then more.
   - **Industries:** D(0) ranks carry over (corr with D(0c) 0.93, with D(20) 0.58), but
     D(20) is too noisy industry by industry (mean se 10.7).
-- [ ] Headline (Seth, 2026-12-01): **market and the B/M 10-1 spread**, D(h) at h = 0, 1, 5
-      and 20, same-day share with its bootstrap CI. Already computed by `make horizons`;
-      remaining work is one compact table and figure for the paper.
+- [x] Headline (Seth, 2026-12-01): **market and the B/M 10-1 spread** (`make headline`,
+      `scripts/11_headline.py`, `results/tables/m4_headline.md`, figure
+      `results/figures/m4_headline.png`). Market: D(0) 5.2 (0.8), D(1) 11.2 (2.8), D(5) 3.6
+      (3.9), D(20) 13.3 (7.9); same-day share 0.39, bootstrap CI [-0.53, 1.84]. B/M 10-1:
+      0.4 (0.7) at 40 min, 7.9 (3.1) at h = 1, 21.0 (13.4) at h = 20; share 0.02 [-0.16,
+      0.17]. Reading: the market's 40-minute response is precise, but the 20-day total is
+      too noisy to pin the share; the value spread reacts only after the window, strongly
+      by day 1, insignificantly by day 20.
 - **Check:** headline figure and table in `results/`, written into the paper
 
 ## M5. Strategy (simplified 2026-12-01)
-- [ ] One trade: hold the B/M 10-1 spread after each scheduled meeting, signed by the
-      surprise (long after easing surprises, short after tightening), for h = 20 days
-- [ ] Judge it against FF5 + Mom: alpha, Sharpe, by subperiod (2003-07, 2008-23)
+- [x] One trade (`make headline`, `fomcdur.extension.trade`, `results/tables/m5_trade.md`):
+      enter at the day-0 close, hold B/M 10-1 to day 20, long after easing / short after
+      tightening surprises
+- [x] Results 2026-11-30: **no reliable profit.** 0.64% per trade gross (t 0.9, Sharpe
+      0.21, hit 57%), FF5 + Mom alpha 0.47% (t 0.6); net of 40bp 0.24%. 0c -> 5 is flat.
+      Best in 2003-07 (alpha t 1.7, 35 meetings). The day-1 drift is mostly priced by the
+      day-0 close; what is left over 20 days is too noisy to trade.
 - **Check:** one strategy table in `results/tables/`
 
 ## M6. Robustness (simplified 2026-12-01)
-- [ ] One table: headline numbers for all meetings, without the 5 largest |MPS|, 2003-07 and
-      2008-23
-- [ ] One paragraph on Chen's [1, 300] trim (what it does to the size pattern, from M2), no
-      new duration measure
+- [x] One table (`results/tables/m6_robustness.md`): market D(0) is 4.9-5.9 in every
+      sample; market D(20) 9-23 and B/M D(20) 6-27, never precise; B/M D(0) is zero
+      everywhere; the trade is insignificant everywhere
+- [x] Paragraph on Chen's [1, 300] trim (end of `m6_robustness.md`)
 - Dropped: orthogonalized surprises, EW/microcaps, placebo days, non-FOMC yield moves,
   press-conference windows, pre-2003 intraday.
 

@@ -54,3 +54,20 @@ def test_expanding_fitted_uses_past_meetings_only():
     assert (panel["event"] <= first).sum() // panel["port"].nunique() >= 24
     assert d[monthly["month"] < first].isna().all()
     assert d.dropna().iloc[-1] == pytest.approx(7, abs=0.4)
+
+
+def test_trade_signs_and_stats():
+    from fomcdur.extension import trade
+
+    ev = pd.to_datetime(["2010-01-27", "2010-03-16", "2010-04-28", "2010-06-23"])
+    idx = pd.MultiIndex.from_product([ev, [-1, 0, 5]], names=["event", "h"])
+    hi = pd.Series(0.0, index=idx)
+    lo = pd.Series(0.0, index=idx)
+    # hi gains 2% from the day-0 close to day 5 at every meeting, lo flat
+    hi.loc[(slice(None), -1)] = 0.01
+    hi.loc[(slice(None), 5)] = 1.01 * 1.02 - 1
+    s = pd.Series([-0.1, 0.1, -0.2, 0.0], index=ev)
+    r = trade.trade_returns(hi, lo, s, 5, -1)
+    assert list(r.round(6)) == [0.02, -0.02, 0.02]  # zero surprise skipped
+    st = trade.stats(r)
+    assert st["n"] == 3 and st["hit %"] == pytest.approx(200 / 3)
