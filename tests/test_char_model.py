@@ -71,3 +71,29 @@ def test_trade_signs_and_stats():
     assert list(r.round(6)) == [0.02, -0.02, 0.02]  # zero surprise skipped
     st = trade.stats(r)
     assert st["n"] == 3 and st["hit %"] == pytest.approx(200 / 3)
+
+
+def test_variant_positions_are_real_time():
+    from fomcdur.extension import trade
+
+    idx = pd.bdate_range("2004-01-05", periods=40)
+    s = pd.Series(np.r_[np.full(20, 0.01), np.full(19, 0.01), 1.0], index=idx)
+    p = trade.position(s, "top third")
+    assert p.iloc[:16].isna().all() and p.iloc[-1] == -1 and p.iloc[30:39].isna().all()
+    sc = trade.position(s, "scaled")
+    assert sc.iloc[20] == pytest.approx(-1.0)
+    assert (trade.position(s, "sign") == -1).all()
+
+
+def test_realtime_rank_legs_uses_past_only():
+    from fomcdur.extension import trade
+
+    rng = np.random.default_rng(0)
+    idx = pd.bdate_range("2004-01-05", periods=60)
+    s = pd.Series(rng.normal(0, 0.1, 60), index=idx)
+    D = np.arange(30)
+    r0 = pd.DataFrame(-np.outer(s, D) * 0.01 + rng.normal(0, 1e-4, (60, 30)), index=idx)
+    legs = trade.realtime_rank_legs(r0, s, n_leg=5)
+    assert min(legs) == idx[24]
+    hi, lo = legs[idx[-1]]
+    assert set(hi) == {25, 26, 27, 28, 29} and set(lo) == {0, 1, 2, 3, 4}

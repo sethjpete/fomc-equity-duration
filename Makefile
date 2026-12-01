@@ -1,6 +1,6 @@
 PY ?= python
 
-.PHONY: install data data-free data-wrds report replicate data-taq intraday portfolios horizons charmodel headline test lint
+.PHONY: install data data-free data-wrds report replicate data-taq intraday portfolios horizons charmodel headline variants test lint
 
 install:            ## editable install (includes wrds) + dev tools
 	$(PY) -m pip install -e ".[dev]"
@@ -36,6 +36,9 @@ charmodel:          ## M3 step 2 pooled characteristic duration model + out-of-s
 
 headline:           ## M4 headline (market, B/M 10-1), M5 trade, M6 robustness table
 	$(PY) scripts/11_headline.py
+
+variants:           ## M5 follow-up: trade variants (entry, hold, surprise sizing, industry trade)
+	$(PY) scripts/12_trade_variants.py
 
 test:
 	$(PY) -m pytest -q
