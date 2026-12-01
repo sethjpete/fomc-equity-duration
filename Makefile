@@ -1,6 +1,6 @@
 PY ?= python
 
-.PHONY: install data data-free data-wrds report replicate data-taq intraday portfolios horizons test lint
+.PHONY: install data data-free data-wrds report replicate data-taq intraday portfolios horizons charmodel test lint
 
 install:            ## editable install (includes wrds) + dev tools
 	$(PY) -m pip install -e ".[dev]"
@@ -30,6 +30,9 @@ portfolios:         ## M3 day-0 durations of FF49 industry and characteristic-de
 
 horizons:           ## M4 D(h) curves anchored at the pre-announcement TAQ price, h = 0..20
 	$(PY) scripts/09_horizon_durations.py
+
+charmodel:          ## M3 step 2 pooled characteristic duration model + out-of-sample quintiles
+	$(PY) scripts/10_char_model.py
 
 test:
 	$(PY) -m pytest -q

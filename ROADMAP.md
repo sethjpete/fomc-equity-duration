@@ -112,14 +112,24 @@ Tick boxes as work lands; open a GitHub issue per bullet when someone picks it u
       (2003-07) to ~3.3 (2008-23). **Characteristic deciles are flat** except size
       (10-1 = +1.8, se 0.5, stable across samples: small stocks react less within 10
       minutes). B/M 10-1 = 0.4 (0.7), profitability -0.2 (0.5), leverage -0.3 (0.4)
-- [ ] Industry-portfolio panel: duration on lagged portfolio characteristics (VW averages
-      of z-characteristics); compare with the stock-level pooled fit as a noisy benchmark
-- [ ] Stock-event panel: day-0 returns on the surprise with lagged z-characteristics
-- [ ] Expanding-window pooled fit at each month end (only earlier meetings); store coefficients
-- [ ] Fitted durations `D_hat_{i,m}`; check stability of coefficients over time
-- [ ] Quintile sorts, VW, ex-microcaps; industry-neutral variant
-- **Check:** out-of-sample, the day-0 duration of the top-minus-bottom quintile is positive
-  and significant (the sort actually separates rate exposure)
+- [x] Step 2 (code, `make charmodel`, `scripts/10_char_model.py`,
+      `fomcdur.extension.char_model`): pooled industry-meeting panel, duration =
+      b0 + b' (VW rank z of size, B/M, profitability, leverage at the prior month end),
+      industry intercepts, se clustered by meeting, robustness set. Reports the share of the
+      cross-industry duration spread the characteristics explain, and the out-of-sample
+      check below. Characteristics only (Seth, 2026-12-01: no industry-history predictor).
+      Results (2026-11-30, `results/tables/m3_char_model.md`): **characteristics do not
+      predict FOMC duration.** No coefficient is significant in the full sample (B/M 0.6,
+      se 0.5; only B/M in 2008-23, 1.0, se 0.5); signs flip across the robustness set.
+      They explain 7% of the cross-industry variance of D against a 63% ceiling (Gold alone
+      misses by +8.9 years).
+- **Check failed:** out of sample (138 meetings, 2006-09 to 2023-12) the fitted-D quintiles
+  are flat; Q5-Q1 = -0.3 (0.3), and -0.9 to +0.7 across the robustness set, although the
+  predicted spread is 1.9. Consequence: M4/M5 use the B/M 10-1 spread directly (its signal
+  is post-window drift, not 40-minute duration), and the paper reports this as a negative
+  result: FOMC-day duration is an industry (commodity / cyclical) exposure, not a
+  characteristic one.
+- Dropped in the simplification (2026-12-01): stock-level panel, industry-neutral variant.
 
 ## M4. Horizon durations D(h) (headline)
 Design (Seth, 2026-11-24): every horizon is anchored at the TAQ midpoint 30 minutes before
@@ -142,26 +152,24 @@ adds daily CRSP closes. VW buy-and-hold portfolios (`make horizons`,
     at h = 20 (-9.9, se 4.2 with factors). Small stocks react late, then more.
   - **Industries:** D(0) ranks carry over (corr with D(0c) 0.93, with D(20) 0.58), but
     D(20) is too noisy industry by industry (mean se 10.7).
-- [ ] Pre-specified h = 5 and h = 20 written up; decide the headline portfolio (fitted
-      duration quintiles from M3 step 2, or B/M as a first pass)
+- [ ] Headline (Seth, 2026-12-01): **market and the B/M 10-1 spread**, D(h) at h = 0, 1, 5
+      and 20, same-day share with its bootstrap CI. Already computed by `make horizons`;
+      remaining work is one compact table and figure for the paper.
 - **Check:** headline figure and table in `results/`, written into the paper
 
-## M5. Strategy
-- [ ] Post-announcement position (short HL after tightening, long after easing), hold h
-- [ ] Sharpe, FF5+Mom alpha, turnover, net of flat costs, by decade
-- **Check:** strategy table in `results/tables/`
+## M5. Strategy (simplified 2026-12-01)
+- [ ] One trade: hold the B/M 10-1 spread after each scheduled meeting, signed by the
+      surprise (long after easing surprises, short after tightening), for h = 20 days
+- [ ] Judge it against FF5 + Mom: alpha, Sharpe, by subperiod (2003-07, 2008-23)
+- **Check:** one strategy table in `results/tables/`
 
-## M6. Robustness and extensions
-- [ ] Orthogonalized surprises throughout (Fed information effect)
-- [ ] Equal-weighted; include microcaps; buy-and-hold weights within month
-- [ ] Alternative characteristic sets; drop financials vs banks-only
-- [ ] Subsamples: pre/post 2008, ZLB periods
-- [ ] Optional: large non-FOMC moves in the 2y yield and the 10y-2y slope
-- [ ] Placebo: random non-FOMC days with pseudo-surprises
-- [ ] Chen critique: trim-induced selection (scripts/04, 06), mechanical beta-one duration
-      under his dER_M; untrimmed intraday regression measure as the alternative
-- [ ] Longer intraday window covering press conferences (since 2011)
-- [ ] Pre-2003 intraday: Monthly TAQ is not licensed on Seth's account; check access
+## M6. Robustness (simplified 2026-12-01)
+- [ ] One table: headline numbers for all meetings, without the 5 largest |MPS|, 2003-07 and
+      2008-23
+- [ ] One paragraph on Chen's [1, 300] trim (what it does to the size pattern, from M2), no
+      new duration measure
+- Dropped: orthogonalized surprises, EW/microcaps, placebo days, non-FOMC yield moves,
+  press-conference windows, pre-2003 intraday.
 
 ## M7. Paper
 - [ ] Move the writeup to LaTeX in `paper/`, tables generated from `results/`
