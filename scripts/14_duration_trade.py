@@ -47,6 +47,7 @@ from fomcdur.replication import chen_compare as cc
 from fomcdur.replication import chen_exact as cx
 from fomcdur.replication import chen_portfolios as cp
 from fomcdur.replication.duration import event_duration
+from fomcdur.stats.power import mde
 
 
 def _load(name: str, file: str):
@@ -288,6 +289,63 @@ def main() -> None:
     out.append(ctab.to_markdown(floatfmt=".2f"))
     out.append(f"\nShare of the cross-industry variance of mean Chen D explained by the "
                f"characteristics: {100 * cf['R2 of industry means']:.0f}%.")
+
+    # 7. Power and the zero lower bound (Seth, 2026-12-02)
+    bm = hr.portfolio_cumulative(stock, monthly, "bm_dec")
+    legs_cum = {name: trade.legs_cumulative(icum, L) for name, L in lg.items()}
+    legs_cum["B/M 10-1 (ex-post)"] = (bm[10], bm[1])
+    trades = {}
+    for name, (hi, lo) in legs_cum.items():
+        for h in HOLDS:
+            sp = trade.window_return(hi, hr.CLOSE0, h) - trade.window_return(lo, hr.CLOSE0, h)
+            trades[(name, h)] = (pos.reindex(sp.index) * sp).dropna()
+    prow = []
+    for (name, h), r in trades.items():
+        st = trade.stats(r, fac_all.xs(h, level="h"))
+        se_m = r.std(ddof=1) / np.sqrt(len(r))
+        se_a = st["alpha %"] / st["alpha t"] / 100
+        per_year = len(r) / ((r.index.max() - r.index.min()).days / 365.25)
+        prow.append({"trade": name, "hold": h, "n": len(r), "mean %": 100 * r.mean(),
+                     "MDE mean %": 100 * mde(se_m), "alpha %": st["alpha %"],
+                     "MDE alpha %": 100 * mde(se_a),
+                     "MDE alpha % per year": 100 * mde(se_a) * per_year,
+                     "MDE Sharpe (ann.)": mde(se_m) / r.std(ddof=1) * np.sqrt(per_year)})
+    ptab = pd.DataFrame(prow).set_index(["trade", "hold"])
+    out7 = ["# Power and the zero lower bound",
+            gen + "**Power.** Minimum detectable effect (MDE): the smallest true mean or "
+            "FF5 + Mom alpha per trade that a two-sided 5% test detects with 80% power, "
+            "2.80 x its standard error (`stats.power`). Per year: x trades per year in the "
+            "sample. Entry at the day-0 close, signed by the surprise.\n",
+            ptab.to_markdown(floatfmt=".2f")]
+    zrows = []
+    for k, ss in pdur.zlb_samples(s).items():
+        row = {"sample": k, "meetings": len(ss), "mean |MPS| bp": f"{100 * ss.abs().mean():.1f}"}
+        c = horizon_durations(mkt.dropna(), ss, None, None, SCALE)
+        row["market D(0)"] = fmt(c.loc[0, "D"], c.loc[0, "se"])
+        row["market D(20)"] = fmt(c.loc[20, "D"], c.loc[20, "se"])
+        row["market drift D(20)-D(0)"] = f"{c.loc[20, 'D'] - c.loc[0, 'D']:.1f}"
+        row["Chen estimator: share kept"] = f"{100 * share_kept.reindex(ss.index).mean():.0f}%"
+        for name, L in lg.items():
+            dr = ce.realized_spread(pe, L).reindex(ss.index).dropna()
+            row[f"{name}: realized Chen D spread"] = fmt(dr.mean(),
+                                                         dr.std() / np.sqrt(max(len(dr), 1)))
+        for (name, h), r in trades.items():
+            if h != 20:
+                continue
+            rr = r.reindex(ss.index).dropna()
+            if len(rr) > 5:
+                st = trade.stats(rr, fac_all.xs(h, level="h"))
+                row[f"{name} 0c->20: mean % (t) / alpha t"] = (
+                    f"{st['mean %']:.2f} ({st['t']:.1f}) / {st['alpha t']:.1f} [n {len(rr)}]")
+        zrows.append(row)
+    out7 += [("\n**Zero lower bound.** Meetings with the target range at 0-0.25% going in "
+              "(2008-12-17 to 2015-12-16 and 2020-03-16 to 2022-03-16) vs the rest. Market D "
+              "in years (HC1 se); trades start 2006-10 except B/M.\n"),
+             pd.DataFrame(zrows).set_index("sample").T.to_markdown(floatfmt=".1f")]
+    (RESULTS / "tables").mkdir(parents=True, exist_ok=True)
+    (RESULTS / "tables" / "m6_power_zlb.md").write_text("\n".join(out7) + "\n")
+    csv.append(ptab.reset_index().assign(part="power"))
+    print("\n".join(out7))
 
     # outputs
     (RESULTS / "tables").mkdir(parents=True, exist_ok=True)

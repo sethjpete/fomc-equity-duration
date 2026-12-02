@@ -53,3 +53,11 @@ def test_char_fit_recovers_slope():
             rows.append({"event": e, "port": p, "z_a": z, "D": 10 + e + 2 * z})
     out = ce.char_fit(pd.DataFrame(rows), ["z_a"])
     assert np.isclose(out["b"]["z_a"], 2)
+
+
+def test_mde_and_zlb():
+    from fomcdur.extension.portfolio_durations import is_zlb
+    from fomcdur.stats.power import mde
+    assert abs(mde(1.0) - 2.8016) < 1e-3
+    idx = pd.to_datetime(["2008-12-16", "2009-01-28", "2016-01-27", "2021-06-16"])
+    assert list(is_zlb(idx)) == [False, True, False, True]

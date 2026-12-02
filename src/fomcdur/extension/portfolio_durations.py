@@ -113,6 +113,27 @@ def robustness_samples(s: pd.Series, n_top: int = 5) -> dict[str, pd.Series]:
     }
 
 
+# Target range 0-0.25% going into the meeting (FOMC: 2008-12-16 to the 2015-12-16 liftoff;
+# 2020-03-15 to the 2022-03-16 liftoff). Rate surprises are small here, so durations are
+# measured off little variation in the denominator (design audit, 2026-12-02).
+ZLB_SPELLS = (("2008-12-17", "2015-12-16"), ("2020-03-16", "2022-03-16"))
+
+
+def is_zlb(index: pd.DatetimeIndex) -> pd.Series:
+    idx = pd.DatetimeIndex(index)
+    out = pd.Series(False, index=idx)
+    for a, b in ZLB_SPELLS:
+        out |= (idx >= pd.Timestamp(a)) & (idx <= pd.Timestamp(b))
+    return out
+
+
+def zlb_samples(s: pd.Series) -> dict[str, pd.Series]:
+    z = is_zlb(s.index).to_numpy()
+    y = s.index.year
+    return {"all": s, "zero bound (2009-15, 2020-22)": s[z], "off zero bound": s[~z],
+            "zero bound 2009-15 only": s[z & (y <= 2016)]}
+
+
 def duration_table(r: pd.DataFrame, s: pd.Series, scale: float = 0.01) -> pd.DataFrame:
     """Long table: one row per (sample, portfolio) with D, se, t, n, r2."""
     rows = []
