@@ -242,6 +242,14 @@ adds daily CRSP closes. VW buy-and-hold portfolios (`make horizons`,
 - [x] One table (`results/tables/m6_robustness.md`): market D(0) is 4.9-5.9 in every
       sample; market D(20) 9-23 and B/M D(20) 6-27, never precise; B/M D(0) is zero
       everywhere; the trade is insignificant everywhere
+- [x] **Power and zero lower bound** (Seth, 2026-12-02; written by `make durtrade` to
+      `results/tables/m6_power_zlb.md`). Minimum detectable effect at 5% / 80% power: the
+      duration-sorted trades could detect a 20-day alpha of about 0.9% per trade (about 7%
+      a year, Sharpe ~0.7); the B/M trade about 2.2% per trade. Zero bound (2009-15,
+      2020-22; 72 meetings, mean |MPS| 2.1bp vs 4.3bp): market D(0) is the same (5.6 vs 5.1)
+      but the drift is concentrated off the zero bound (0.9 vs 10.2 years, both imprecise).
+      The Chen sort's out-of-sample spread is identical in both (9.4 vs 9.3), showing it
+      barely depends on the rate surprise. No trade is significant in either regime.
 - [x] Paragraph on Chen's [1, 300] trim (end of `m6_robustness.md`)
 - Dropped: orthogonalized surprises, EW/microcaps, placebo days, non-FOMC yield moves,
   press-conference windows, pre-2003 intraday.
