@@ -23,8 +23,12 @@ class OLSResult:
         return self.params / self.bse
 
 
-def ols(y: pd.Series, X: pd.DataFrame, add_const: bool = True) -> OLSResult:
-    """OLS of y on X with HC1 standard errors. Rows with any NaN are dropped."""
+def ols(y: pd.Series, X: pd.DataFrame, add_const: bool = True,
+        hac_lags: int | None = None) -> OLSResult:
+    """OLS of y on X with HC1 standard errors. Rows with any NaN are dropped.
+
+    hac_lags: Newey-West (Bartlett) errors with this many lags instead of HC1, for
+    overlapping or autocorrelated daily series."""
     X = X.copy()
     if add_const:
         X.insert(0, "const", 1.0)
@@ -37,7 +41,11 @@ def ols(y: pd.Series, X: pd.DataFrame, add_const: bool = True) -> OLSResult:
     XtX_inv = np.linalg.pinv(Xv.T @ Xv)
     beta = XtX_inv @ Xv.T @ yv
     resid = yv - Xv @ beta
-    meat = (Xv * resid[:, None] ** 2).T @ Xv
+    u = Xv * resid[:, None]
+    meat = u.T @ u
+    for lag in range(1, (hac_lags or 0) + 1):
+        g = u[lag:].T @ u[:-lag]
+        meat += (1 - lag / (hac_lags + 1)) * (g + g.T)
     cov = XtX_inv @ meat @ XtX_inv * n / (n - k)
     tss = ((yv - yv.mean()) ** 2).sum()
     r2 = 1 - (resid**2).sum() / tss if tss > 0 else np.nan

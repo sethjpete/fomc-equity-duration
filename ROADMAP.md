@@ -175,6 +175,18 @@ adds daily CRSP closes. VW buy-and-hold portfolios (`make horizons`,
       top-third surprises, B/M 10-1 and a real-time industry hi-lo trade. **All 36 fail:**
       no |alpha t| above 1.96 (best 1.6, B/M from the 40-min mark, top third or scaled), and
       none consistent across subperiods. The industry trade is flat everywhere.
+- [x] Any large rate jump, not only meetings (Seth, 2026-12-02; `make jumps`,
+      `fomcdur.extension.rate_jumps`, `results/tables/m5_rate_jumps.md`): use FOMC meetings
+      to pick the high- and low-duration portfolios (real time), then trade the spread after
+      every day the 2-year yield moves more than its rolling 90th percentile (533 jumps
+      2003-23, 485 not on FOMC days), held 1/5/20 days in calendar time. **The loadings do
+      not transfer.** The real-time high-duration industries are cyclicals (Steel, Cnstr,
+      Gold, Oil, Coal, Mines; low: Food, Beer, Soda, Drugs) and their FOMC "duration" is
+      market beta (40-min D 2.9, 0.5 with the market return held fixed). On non-FOMC jumps
+      stocks fall when yields fall (market D -5.2 vs +5.2 at meetings), so the spread moves
+      the wrong way (industry D -3.0; -0.6 holding the market fixed). Trading: 4 of 24 cells
+      have |alpha t| > 1.96, two negative (B/M after non-FOMC jumps, 5 days) and two only on
+      the ~45 FOMC-day jumps the M5 trade already covers. No non-FOMC trade works.
 - **Check:** one strategy table in `results/tables/`
 
 ## M6. Robustness (simplified 2026-12-01)
