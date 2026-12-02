@@ -1,6 +1,6 @@
 PY ?= python
 
-.PHONY: install data data-free data-wrds report replicate data-taq intraday portfolios horizons charmodel headline variants chenports durtrade test lint
+.PHONY: install data data-free data-wrds report replicate data-taq intraday portfolios horizons charmodel headline variants chenports durtrade calcheck test lint
 
 install:            ## editable install (includes wrds) + dev tools
 	$(PY) -m pip install -e ".[dev]"
@@ -45,6 +45,9 @@ chenports:          ## M2 main replication: Chen's estimator, ours vs his, aggre
 
 durtrade:           ## M5 main trade: industries sorted on real-time Chen duration (vs regression)
 	$(PY) scripts/14_duration_trade.py
+
+calcheck:           ## Validity: leave-one-out dER_M calibration and k sensitivity of the Chen sort
+	$(PY) scripts/15_calibration_check.py
 
 test:
 	$(PY) -m pytest -q

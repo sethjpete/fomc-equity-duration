@@ -135,6 +135,29 @@ fixes Seth approved (all seven):
 Not issues: Chen's 25-of-47 subset (tracks his 47, corr 0.89-0.99); market D(0) (4.9-5.9
 in every sample).
 
+## Internal-validity sweep (Seth, 2026-12-02)
+Fresh pass over the code after the design audit. Checked and fine: announcement timing
+(incl. the 12:30 statements of 2011-12), portfolio formation at the prior month end,
+characteristics with a 6-month lag, real-time sorts on strictly earlier meetings,
+non-overlapping 20-day windows, meeting-clustered or HC1 errors.
+- [x] **Replication circularity** (`make calcheck`, `m2_calibration_check.md`): the 0.514
+      dER_M constant was fitted to Chen's own estimates. Fitting it leave-one-announcement-out
+      (slopes 0.41-0.57) leaves the agreement unchanged (stock corr 0.34 vs 0.36; size incl.
+      microcaps 0.82 vs 0.81; industries 0.40 vs 0.37). The match is not an artifact of it.
+- [x] **Look-ahead in the Chen sort** (same table): with k = 0.40 or 0.60 instead of 0.514
+      the real-time industry sort has rank corr 0.96-0.97 with the main one and 89-92% of
+      the long leg is unchanged.
+- **Caveats to state, not fix:** (3) the B/M day-1 result (7.9, t 2.5) was picked among
+  four characteristic spreads and several horizons, so it is exploratory; (4) post-meeting
+  yield changes and window factor returns respond to the surprise, so "with controls"
+  D(h) numbers are descriptive, not causal (main results use no controls); (5) the day-0
+  close is a CRSP trade price against a TAQ midpoint anchor (bid-ask noise, VW limits it);
+  (6) missing daily returns inside a window count as zero; (7) MPS is a full-sample
+  principal component, which matters only for the scaled-size variant; (8) the Chen sort
+  excludes microcaps but the VW trade legs include them; (9) many trade specifications
+  were tried over the project; the null is unaffected, any positive side result is
+  exploratory.
+
 ## M3. Duration model (industry and characteristic portfolios)
 - [x] Day-0 durations for the 49 industry portfolios and size, B/M, profitability and
       leverage deciles, with the robustness set (`make portfolios`, 2026-11-24; tables in
