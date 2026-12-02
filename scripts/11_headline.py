@@ -29,7 +29,7 @@ from fomcdur.data import fred, french, taq, wrds_pull
 from fomcdur.extension import horizon_returns as hr
 from fomcdur.extension import portfolio_durations as pdur
 from fomcdur.extension import trade
-from fomcdur.extension.horizon import bootstrap_same_day_share, horizon_durations
+from fomcdur.extension.horizon import bootstrap_drift, bootstrap_same_day_share, horizon_durations
 from fomcdur.stats.ols import ols
 
 S = settings()
@@ -55,8 +55,11 @@ come from the trim, not from cash-flow timing. Without the trim, on 40-minute in
 returns and value-weighted portfolios, small stocks react *less* than large ones (size
 10-1 = +1.8, se 0.5). A second, mechanical issue: the dER_M his estimates imply is about
 0.514 x the 40-minute market return, so a beta-one stock's duration is close to
-9.75 / 0.514 = 19 years by construction. We therefore use the untrimmed regression of
-portfolio returns on the surprise throughout; we do not propose a new measure.
+9.75 / 0.514 = 19 years by construction, so Chen's measure ranks stocks by how much more
+they move than beta x the market's move. Since the 2026-12-02 design audit the main trade
+sorts on Chen's estimator (`m5_duration_trade.md`) with the untrimmed regression as the
+comparison; the two rank industries in nearly opposite orders. We do not propose a new
+measure.
 """
 
 
@@ -155,16 +158,23 @@ def main() -> None:
             csv.append(c.reset_index().assign(part="M4", portfolio=name, spec=spec))
         draws = bootstrap_same_day_share(cum.drop(index=hr.CLOSE0, level="h").dropna(), s,
                                          None, None, h_end=20, n_boot=999)
-        shares.append({"portfolio": name, "D(0)/D(20)": c0.loc[0, "D"] / c0.loc[20, "D"],
-                       "95% CI (bootstrap)": ci(draws),
-                       "D(0c)/D(20)": c0.loc[hr.CLOSE0, "D"] / c0.loc[20, "D"]})
+        dr0 = bootstrap_drift(cum.dropna(), s, 0, 20, 999, scale=SCALE)
+        drc = bootstrap_drift(cum.dropna(), s, hr.CLOSE0, 20, 999, scale=SCALE)
+        shares.append({"portfolio": name,
+                       "drift D(20)-D(0)": dr0["drift"], "lo": dr0["lo"], "hi": dr0["hi"],
+                       "drift D(20)-D(0c)": drc["drift"], "lo ": drc["lo"], "hi ": drc["hi"],
+                       "D(0)/D(20)": c0.loc[0, "D"] / c0.loc[20, "D"],
+                       "share 95% CI": ci(draws)})
     t = pd.DataFrame(cols, index=[hlabel(h) for h in SHOW_H])
     t.index.name = "h"
     out4.append(t.to_markdown())
-    out4.append("\n### Same-day share (no controls, 999 meeting-bootstrap draws)\n")
+    out4.append("\n### Drift D(20) - D(0), headline (no controls, 999 meeting-bootstrap "
+                "draws, 95% interval lo-hi); the same-day share is kept for reference\n")
     out4.append(pd.DataFrame(shares).set_index("portfolio").to_markdown(floatfmt=".2f"))
-    out4.append("\nThe ratio is unstable when D(20) is close to zero in a draw, so read the "
-                "interval together with the D(20) standard error.")
+    out4.append("\nThe drift is the headline since the 2026-12-02 design audit: the ratio "
+                "is unstable when D(20) is close to zero in a draw. B/M was chosen after "
+                "seeing its full-sample drift, so it is an ex-post comparison; the main "
+                "traded spread is the duration sort in `m5_duration_trade.md`.")
 
     # ---------------------------------------------------------------- M5 trade
     out5 = ["# M5: trading the post-FOMC drift in the B/M 10-1 spread",

@@ -65,3 +65,28 @@ def bootstrap_same_day_share(cumret: pd.Series, s: pd.Series, dy=None, controls=
         dH = ols(yH.iloc[pick].reset_index(drop=True), XH.iloc[pick].reset_index(drop=True))
         draws[b] = d0.params["neg_s"] / dH.params["neg_s"]
     return draws
+
+
+def bootstrap_drift(cumret: pd.Series, s: pd.Series, h0=0, h1: int = 20, n_boot: int = 999,
+                    seed: int = 0, scale: float = 0.01) -> dict:
+    """Drift D(h1) - D(h0) (no controls) with a meeting bootstrap.
+
+    Headline in place of the same-day share (design audit, 2026-12-02): the difference is
+    well behaved when D(h1) is near zero, the ratio is not. Same events at both horizons.
+    Returns {"drift", "lo", "hi", "se"} (95% percentile interval).
+    """
+    rng = np.random.default_rng(seed)
+    y0 = cumret.xs(h0, level="h")
+    y1 = cumret.xs(h1, level="h")
+    idx = y0.dropna().index.intersection(y1.dropna().index).intersection(s.dropna().index)
+    x = -s.reindex(idx).to_numpy(float) * scale
+    a, b = y0.reindex(idx).to_numpy(float), y1.reindex(idx).to_numpy(float)
+
+    def slope(i):
+        xc = x[i] - x[i].mean()
+        return (xc @ (b[i] - b[i].mean()) - xc @ (a[i] - a[i].mean())) / (xc @ xc)
+
+    n = len(idx)
+    draws = np.array([slope(rng.integers(0, n, n)) for _ in range(n_boot)])
+    return {"drift": slope(np.arange(n)), "lo": np.percentile(draws, 2.5),
+            "hi": np.percentile(draws, 97.5), "se": draws.std(ddof=1)}

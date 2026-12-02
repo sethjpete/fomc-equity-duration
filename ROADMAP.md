@@ -109,6 +109,32 @@ Tick boxes as work lands; open a GitHub issue per bullet when someone picks it u
   duration is close to mechanical (~19 years). The untrimmed intraday measure is our
   alternative.
 
+## Design audit (Seth, 2026-12-02)
+Seth found that the replication was not carried forward: from M3 on we used the portfolio
+regression, and the M5 trade sorted on B/M, not on any duration. Audit of M2-M6 and the
+fixes Seth approved (all seven):
+1. **Replication not used downstream** -> Chen's estimator extended to all 162 meetings
+   (`extension.chen_extended`, `make durtrade`) and used as the main sort; the regression
+   is the comparison.
+2. **The two measures are different objects.** The regression D is the move per unit of
+   MPS and rises with beta; Chen's divides by beta x (0.514 x the market's 40-minute move),
+   so it ranks by how much more a portfolio moves than beta predicts, and its level in years
+   is close to mechanical. Use rankings only.
+3. **Different surprises** (Chen: fed funds futures; ours: MPS). The extended Chen
+   estimator uses the SF Fed ED1 surprise as dRf (FF1 is missing before 2010; ED1 vs his
+   dRf corr 0.79). Check on his 25 TAQ announcements: industry D with ED1 vs his dRf corr
+   0.52 (rank 0.62).
+4. **M3 characteristics test and M4 D(h) were on the regression measure** -> characteristics
+   test redone on Chen D; D(h) and drift reported for the traded duration spreads.
+5. **B/M was chosen in-sample** after seeing its drift -> kept only as a labeled ex-post
+   comparison.
+6. **Same-day share D(0)/D(20) uninformative** (market CI [-0.53, 1.84]) -> headline is the
+   drift D(20) - D(0) with a meeting-bootstrap CI (`horizon.bootstrap_drift`).
+7. **Look-ahead in the 40-minute-entry variants** (MPS is measured to s + 20 min, entry at
+   s + 10) -> day-0-close entry only; the variant grid is now 18 cells.
+Not issues: Chen's 25-of-47 subset (tracks his 47, corr 0.89-0.99); market D(0) (4.9-5.9
+in every sample).
+
 ## M3. Duration model (industry and characteristic portfolios)
 - [x] Day-0 durations for the 49 industry portfolios and size, B/M, profitability and
       leverage deciles, with the robustness set (`make portfolios`, 2026-11-24; tables in
@@ -141,6 +167,11 @@ Tick boxes as work lands; open a GitHub issue per bullet when someone picks it u
   is post-window drift, not 40-minute duration), and the paper reports this as a negative
   result: FOMC-day duration is an industry (commodity / cyclical) exposure, not a
   characteristic one.
+- [x] **Redo on Chen durations (audit fix 4, `m5_duration_trade.md`):** per-meeting
+      industry Chen D on industry characteristics with meeting effects. Leverage loads
+      (3.9 years per sd, t 4.2), size, B/M and profitability do not, and the
+      characteristics explain 0% of the cross-industry differences in mean Chen D. The
+      negative result holds under Chen's measure too.
 - Dropped in the simplification (2026-12-01): stock-level panel, industry-neutral variant.
 
 ## M4. Horizon durations D(h) (headline)
@@ -172,6 +203,10 @@ adds daily CRSP closes. VW buy-and-hold portfolios (`make horizons`,
       0.17]. Reading: the market's 40-minute response is precise, but the 20-day total is
       too noisy to pin the share; the value spread reacts only after the window, strongly
       by day 1, insignificantly by day 20.
+- [x] **Drift headline (audit fix 6):** D(20) - D(0) with a 999-draw meeting bootstrap.
+      Market 8.2 [-4.6, 24.1]; B/M 10-1 (ex-post) 20.6 [-4.8, 51.2]; Chen-sorted industry
+      spread -2.9 [-15.3, 7.3]; regression-sorted 5.2 [-7.3, 21.8]. No drift is
+      distinguishable from zero.
 - **Check:** headline figure and table in `results/`, written into the paper
 
 ## M5. Strategy (simplified 2026-12-01)
@@ -182,11 +217,25 @@ adds daily CRSP closes. VW buy-and-hold portfolios (`make horizons`,
       0.21, hit 57%), FF5 + Mom alpha 0.47% (t 0.6); net of 40bp 0.24%. 0c -> 5 is flat.
       Best in 2003-07 (alpha t 1.7, 35 meetings). The day-1 drift is mostly priced by the
       day-0 close; what is left over 20 days is too noisy to trade.
-- [x] Variants (Seth, 2026-12-01; `make variants`, `results/tables/m5_trade_variants.md`):
-      entry at the day-0 close or the 40-minute mark, holds 5/10/20, sign / size-scaled /
+- [x] Variants (Seth, 2026-12-01; `make variants`, `results/tables/m5_trade_variants.md`;
+      the 40-minute entry was removed 2026-12-02 for look-ahead, leaving 18 cells, none
+      significant): entry at the day-0 close or the 40-minute mark, holds 5/10/20, sign / size-scaled /
       top-third surprises, B/M 10-1 and a real-time industry hi-lo trade. **All 36 fail:**
       no |alpha t| above 1.96 (best 1.6, B/M from the 40-min mark, top third or scaled), and
       none consistent across subperiods. The industry trade is flat everywhere.
+- [x] **Main trade (audit, 2026-12-02; `make durtrade`, `scripts/14_duration_trade.py`,
+      `results/tables/m5_duration_trade.md`):** equal-weighted top 10 minus bottom 10 FF49
+      industries (ex fin/util) by real-time duration, estimated on earlier meetings only
+      (first sort 2006-10), entered at the day-0 close, held to day 5 or 20, signed by the
+      surprise; alpha on FF5 + Mom. Primary sort = mean Chen D over past meetings;
+      comparison = regression D on past meetings. The two sorts are nearly opposite (rank
+      corr -0.26 on average): Chen's long leg is defensive (Food, Drugs, Soda, Hlth,
+      Hshld), the regression's long leg is cyclical (Cnstr, Mines, Steel, Coal).
+      - The Chen sort is persistent: the real-time spread has realized Chen D of 9.4 (se
+        1.3) at the next meeting, but its 40-minute regression response is -0.4 (0.4).
+      - **No trade works:** Chen sort 0c->20 0.11% per trade (t 0.4), alpha t -0.05;
+        regression sort 0.08% (t 0.3), alpha t 0.4; holds to day 5 also flat; nothing
+        significant in the robustness set.
 - **Check:** one strategy table in `results/tables/`
 
 ## M6. Robustness (simplified 2026-12-01)
