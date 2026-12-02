@@ -70,6 +70,18 @@ Tick boxes as work lands; open a GitHub issue per bullet when someone picks it u
       levels run ~10 years high, B/M is flat in both. Seth accepted this as the replication
       (2026-11-20). Note for the extension: with dER_M proportional to the market return, a
       beta-one stock's duration is close to mechanical (9.75 / 0.514 ~ 19 years)
+- [x] **Main replication = Chen's estimator aggregated to portfolios** (Seth, 2026-12-02;
+      `make chenports`, `scripts/13_chen_portfolios.py`). Our Chen-exact stock estimates and
+      his posted table2 estimates, same 25 announcements (2004-2016), each VW into the same
+      portfolios (FF49 industries ex fin/util, size/B/M/profitability/leverage deciles).
+      Agreement: industries corr 0.37 (rank 0.42), B/M 0.57, profitability 0.49, leverage
+      0.60, size incl. microcaps 0.81 (same U shape); pooled demeaned 0.38. Ours run ~9 years
+      higher in level (industries +2.6). His 25-announcement subset tracks his full 47
+      (corr 0.89-0.99), so the subset is not the issue. Stock level restated: 77% recovered,
+      corr 0.36. **Backstop (M3 regression) disagrees with Chen** (industries corr -0.20,
+      rank -0.60; size -0.59), because his ratio divides each return by a beta-weighted
+      denominator: his portfolio D falls with beta (industries -0.57, size -0.92) while
+      the regression D rises with beta (+0.57 industries). Level: regression ~5 vs his ~40
 - **Check:** Spearman of decile durations ours vs Chen clearly positive, and 10-1 spreads
   have the same sign; gaps explainable by daily vs intraday returns
 - **Outcome:** B/M ranking agrees with Chen. The size shape agrees only once his own

@@ -1,0 +1,49 @@
+portfolios,comparison,n,pearson,spearman,mean a,mean b,gap a-b,slope a on b
+FF49 industry,Ours vs Chen (VW),42,0.3744,0.4231,42.8278,40.2648,2.5630,0.3963
+FF49 industry,Ours vs Chen (EW),42,0.0465,0.1138,41.7173,37.8102,3.9071,0.0585
+FF49 industry,"Ours vs Chen, incl. microcaps (VW)",44,0.4443,0.4358,43.7214,39.7353,3.9861,0.4363
+FF49 industry,"Chen, 25 vs all 47 announcements (VW)",44,0.9878,0.9846,40.1412,39.5627,0.5785,0.9530
+FF49 industry,Backstop: regression vs Chen (VW),44,-0.1958,-0.6022,5.3270,40.1412,-34.8142,-0.0342
+FF49 industry,Backstop: regression vs ours (VW),42,-0.1182,-0.3420,5.3481,42.8278,-37.4797,-0.0208
+FF49 industry,Portfolio beta vs Chen (VW),42,-0.5709,-0.4900,1.0482,40.2648,-39.2166,-0.0156
+FF49 industry,Portfolio beta vs regression,42,0.5740,0.8227,1.0482,5.3481,-4.2999,0.0845
+Size,Ours vs Chen (VW),8,0.2196,0.0000,46.2380,35.3500,10.8879,0.1550
+Size,Ours vs Chen (EW),8,0.2788,-0.0238,46.2276,35.2857,10.9419,0.1875
+Size,"Ours vs Chen, incl. microcaps (VW)",10,0.8117,0.4303,47.7265,36.3447,11.3818,0.9101
+Size,"Chen, 25 vs all 47 announcements (VW)",10,0.9502,0.9394,35.8065,35.1010,0.7054,0.8214
+Size,Backstop: regression vs Chen (VW),10,-0.5892,-0.6848,5.1464,35.8065,-30.6601,-0.1729
+Size,Backstop: regression vs ours (VW),8,0.6028,0.4524,5.3259,46.2380,-40.9121,0.1147
+Size,Portfolio beta vs Chen (VW),8,-0.9232,-0.8810,1.1765,35.3500,-34.1735,-0.0593
+Size,Portfolio beta vs regression,8,0.6655,0.5952,1.1765,5.3259,-4.1494,0.3181
+Book-to-market,Ours vs Chen (VW),10,0.5697,0.6000,46.5945,37.6639,8.9305,0.5566
+Book-to-market,Ours vs Chen (EW),10,0.3033,0.1879,46.0235,35.1766,10.8468,0.5109
+Book-to-market,"Ours vs Chen, incl. microcaps (VW)",10,0.5896,0.4545,46.8539,37.8389,9.0150,0.5843
+Book-to-market,"Chen, 25 vs all 47 announcements (VW)",10,0.9835,0.9030,37.6639,36.4314,1.2325,1.0853
+Book-to-market,Backstop: regression vs Chen (VW),10,0.0287,0.0788,5.2568,37.6639,-32.4071,0.0021
+Book-to-market,Backstop: regression vs ours (VW),10,0.2070,0.1394,5.2568,46.5945,-41.3376,0.0158
+Book-to-market,Portfolio beta vs Chen (VW),10,-0.3755,-0.4061,1.0513,37.6639,-36.6127,-0.0135
+Book-to-market,Portfolio beta vs regression,10,0.8217,0.6485,1.0513,5.2568,-4.2056,0.3986
+Profitability,Ours vs Chen (VW),10,0.4891,0.6000,46.8243,37.3982,9.4260,0.5602
+Profitability,Ours vs Chen (EW),10,0.5564,0.4303,46.1344,35.1222,11.0122,0.7697
+Profitability,"Ours vs Chen, incl. microcaps (VW)",10,0.4032,0.5879,47.1060,37.5000,9.6060,0.4396
+Profitability,"Chen, 25 vs all 47 announcements (VW)",10,0.9498,0.9879,37.3982,36.1442,1.2541,0.8935
+Profitability,Backstop: regression vs Chen (VW),10,-0.3253,-0.1394,5.2269,37.3982,-32.1713,-0.0188
+Profitability,Backstop: regression vs ours (VW),10,-0.2260,-0.2485,5.2269,46.8243,-41.5974,-0.0114
+Profitability,Portfolio beta vs Chen (VW),10,-0.8238,-0.8909,1.0501,37.3982,-36.3481,-0.0457
+Profitability,Portfolio beta vs regression,10,0.3948,0.1515,1.0501,5.2269,-4.1768,0.3787
+Leverage,Ours vs Chen (VW),10,0.6047,0.6242,47.8491,38.4291,9.4200,0.6584
+Leverage,Ours vs Chen (EW),10,0.4705,0.3212,46.4334,35.3452,11.0882,0.5575
+Leverage,"Ours vs Chen, incl. microcaps (VW)",10,0.6002,0.6242,47.9778,38.4816,9.4962,0.6392
+Leverage,"Chen, 25 vs all 47 announcements (VW)",10,0.8863,0.8182,38.4291,37.5979,0.8312,0.7047
+Leverage,Backstop: regression vs Chen (VW),10,-0.0410,0.1758,5.1271,38.4291,-33.3021,-0.0026
+Leverage,Backstop: regression vs ours (VW),10,0.0053,0.0909,5.1271,47.8491,-42.7221,0.0003
+Leverage,Portfolio beta vs Chen (VW),10,-0.4769,-0.3697,0.9971,38.4291,-37.4320,-0.0098
+Leverage,Portfolio beta vs regression,10,-0.1562,-0.1758,0.9971,5.1271,-4.1299,-0.0501
+"All, demeaned within sort",Ours vs Chen (VW),80,0.3840,0.4077,-0.0000,0.0000,-0.0000,0.4057
+"All, demeaned within sort",Ours vs Chen (EW),80,0.0566,0.0430,-0.0000,-0.0000,-0.0000,0.0710
+"All, demeaned within sort","Ours vs Chen, incl. microcaps (VW)",84,0.4620,0.4257,0.0000,-0.0000,0.0000,0.4575
+"All, demeaned within sort","Chen, 25 vs all 47 announcements (VW)",84,0.9839,0.9779,0.0000,0.0000,0.0000,0.9458
+"All, demeaned within sort",Backstop: regression vs Chen (VW),84,-0.1982,-0.3843,-0.0000,0.0000,-0.0000,-0.0341
+"All, demeaned within sort",Backstop: regression vs ours (VW),80,-0.1107,-0.1355,-0.0000,-0.0000,0.0000,-0.0190
+"All, demeaned within sort",Portfolio beta vs Chen (VW),80,-0.5709,-0.5022,-0.0000,0.0000,-0.0000,-0.0164
+"All, demeaned within sort",Portfolio beta vs regression,80,0.5460,0.6522,-0.0000,-0.0000,0.0000,0.0870
