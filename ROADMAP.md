@@ -279,3 +279,22 @@ adds daily CRSP closes. VW buy-and-hold portfolios (`make horizons`,
 
 ## M7. Paper
 - [ ] Move the writeup to LaTeX in `paper/`, tables generated from `results/`
+
+## Appendix extension A1. Equity yield-curve (steepener / flattener) trade (2026-12-04, Seth)
+Separate module, reported later as an appendix. It reads the main pipeline's inputs but
+changes none of its code paths, tables, figures or numbers: code in `src/fomcdur/ext_curve/`
+and `scripts/ext_curve.py`, run with `make extcurve`, outputs only in `results/ext_curve/`.
+Plan fixed before running; all three steps run whatever step 1 finds.
+- [x] Step 1: per FF49 industry, FOMC return (30 min before to day-0 close; 40-min as a
+      check) on MPS and the day-0 change in DGS10 - DGS2. Signal share, split-half,
+      permutation test. **Weak:** permutation p 0.02 and Spearman-Brown 0.66 on the 0c
+      window, but signal share is negative (noise exceeds the dispersion) and only 1 of 49
+      industries has |t| > 1.96; the low end is gold, banks, coal, mining, insurance. On the
+      40-minute window there is nothing (p 0.42).
+- [x] Step 2: real-time portfolio, level-neutral with positive past slope loading. Out of
+      sample it stays level-neutral (realized D_L 0.2, se 1.0, market beta 0.10) but its
+      realized slope loading is 0.6 (se 0.7): the slope exposure does not carry forward.
+- [x] Step 3: long the portfolio after a day-0 steepening, short after a flattening, from
+      the day-0 close. Null: 0.07%/trade (t 0.7) to day 5, 0.01% (t 0.1) to day 20; alpha t
+      0.7 / 0.2. MDE 0.5% per 20-day trade, tighter than the duration trades' 0.9%.
+- Caveat: daily FRED yields, so the slope signal is a full-day change, not intraday.
