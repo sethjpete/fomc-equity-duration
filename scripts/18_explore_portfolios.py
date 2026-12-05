@@ -1,0 +1,265 @@
+"""Exploratory: the four cheap trades of script 17, on industry portfolios instead of stocks.
+
+NOT part of the locked results. Why: a single stock's Chen D is ~90% noise (rank
+autocorrelation across meetings 0.09; Chen's own posted D 0.07), while industry averages
+persist. So each test here sorts the FF49 industries (ex financials and utilities) on their
+real-time Chen D: the mean of the industry's VW Chen D over all earlier meetings (at least
+24, as in the main trade, `chen_extended.realtime_mean`). Legs = top 10 and bottom 10
+industries, each leg the equal-weighted mean of the industries' VW returns.
+
+1. Standing characteristic: monthly, every month, sort at the latest meeting.
+2. Pre-FOMC drift (day-(-1) close to s-30 midpoint), hi - lo.
+3. Underreaction: industry residual = VW actual (s-30 to day-0 close) minus real-time
+   industry D x the industry's VW Chen denominator / 9.75; sort industries on the residual,
+   drift = low-residual leg minus high-residual leg, days 1..h.
+4. Payrolls days: day-0 slope of hi - lo on dDGS2 (FOMC analogue alongside), drift days 1..h
+   signed by -sign(dDGS2).
+Also reports how persistent industry D is from one meeting to the next.
+
+Run: python scripts/18_explore_portfolios.py  (or `make explore`)
+Writes results/tables/explore_portfolios.md.
+"""
+
+from __future__ import annotations
+
+import importlib.util
+import warnings
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+import statsmodels.api as sm
+
+from fomcdur.config import PROCESSED, raw_dir
+from fomcdur.data import fred, french, taq
+from fomcdur.extension.chen_extended import realtime_mean
+from fomcdur.replication.chen_compare import is_fin_util
+from fomcdur.replication.intraday import MAX_ABS_RET, match_permno
+
+warnings.filterwarnings("ignore")
+_spec = importlib.util.spec_from_file_location(
+    "s17", Path(__file__).with_name("17_explore_trades.py"))
+s17 = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(s17)
+
+OUT = PROCESSED.parent.parent / "results" / "tables" / "explore_portfolios.md"
+NLEG = 10
+HS = s17.HS
+FAC = s17.FAC
+
+
+def sic_wide(permnos) -> pd.DataFrame:
+    parts = []
+    for y in range(2003, 2025):
+        f = raw_dir("crsp") / f"dsf_{y}.parquet"
+        if f.exists():
+            d = pd.read_parquet(f, columns=["permno", "date", "siccd"])
+            d = d[d["permno"].isin(permnos)]
+            d["date"] = pd.to_datetime(d["date"])
+            parts.append(d)
+    d = pd.concat(parts)
+    d["siccd"] = pd.to_numeric(d["siccd"], errors="coerce")
+    return d.pivot_table(index="date", columns="permno", values="siccd")
+
+
+def industries(sic: pd.Series) -> pd.Series:
+    sic = sic.dropna()
+    ind = french.assign_ff49(sic).astype(float)
+    ind[is_fin_util(sic)] = np.nan
+    return ind.dropna()
+
+
+def leg_return(x: pd.Series, w: pd.Series, ind: pd.Series, inds) -> float:
+    """EW mean over `inds` of each industry's VW return of x."""
+    vals = []
+    for i in inds:
+        pm = ind.index[ind == i]
+        v = s17.vw(x.reindex(pm), w.reindex(pm))
+        if np.isfinite(v):
+            vals.append(v)
+    return float(np.mean(vals)) if vals else np.nan
+
+
+def spread(x, w, ind, hi, lo) -> float:
+    return leg_return(x, w, ind, hi) - leg_return(x, w, ind, lo)
+
+
+def drift(events: dict, CL, ME, F, sign: pd.Series, lab: str) -> list[dict]:
+    """events: {t: (ind Series, hi industries, lo industries)}; hi - lo times sign[t]."""
+    rows = []
+    for h in HS:
+        sp, fx = {}, {}
+        for t, (ind, hi, lo) in events.items():
+            c = s17.cum_after(CL, t, h)
+            if c is None or pd.isna(sign.get(t)):
+                continue
+            sp[t] = sign[t] * spread(c, ME.loc[t], ind, hi, lo) * 100
+            fx[t] = sign[t] * s17.fac_cum(F, t, h) * 100
+        sp, fx = pd.Series(sp), pd.DataFrame(fx).T
+        m, tr, n = s17.tstat(sp)
+        a, ta, _ = s17.tstat(sp, fx)
+        rows.append({"test": lab, "h": h, "n": n, "mean": m, "t": tr, "alpha": a, "t_alpha": ta})
+    return rows
+
+
+def rows_md(rows):
+    return [f"| {r['test']} | {r['h']} | {r['n']} | {r['mean']:.2f} | {r['t']:.2f} | "
+            f"{r['alpha']:.2f} | {r['t_alpha']:.2f} |" for r in rows]
+
+
+def main() -> None:
+    k = s17.universe()
+    permnos = k["permno"].unique()
+    R, P, ME = s17.crsp(permnos)
+    SIC = sic_wide(permnos).reindex(R.index).ffill()
+    CL = np.log1p(R.fillna(0)).cumsum()
+    F = french.load_factors()
+    F.index = pd.to_datetime(F.index)
+    F = F[FAC].reindex(CL.index).fillna(0)
+    days = CL.index
+    np.sort(k["date"].unique())
+
+    def ind_at(t) -> pd.Series:
+        return industries(SIC.loc[t])
+
+    # industry Chen D per meeting (VW over kept stocks) and its VW denominator
+    pe, pden = {}, {}
+    for t, g in k.groupby("date"):
+        ind = ind_at(t)
+        g = g[g["permno"].isin(ind.index)].assign(ind=lambda x: x["permno"].map(ind))
+        pe[t] = g.groupby("ind").apply(lambda x: s17.vw(x["D"], x["me"]))
+        pden[t] = g.groupby("ind").apply(lambda x: s17.vw(x["denom"], x["me"]))
+    pe, pden = pd.DataFrame(pe).T.sort_index(), pd.DataFrame(pden).T.sort_index()
+    rt = realtime_mean(pe)  # {t: Series} from meetings strictly before t
+
+    def legs(sig: pd.Series):
+        sig = sig.dropna().sort_values()
+        return list(sig.index[-NLEG:]), list(sig.index[:NLEG])
+
+    # persistence of industry D
+    rk = pe.rank(axis=1, pct=True)
+    pers = pd.Series({t: rk.loc[t].corr(rk.shift(1).loc[t], method="spearman")
+                      for t in rk.index[1:]}).mean()
+    nxt = pd.Series({t: pe.loc[t].corr(rt[t]) for t in rt}).mean()
+    md = ["## 0. Is industry D persistent?", "",
+          (f"Rank correlation of industry Chen D from one meeting to the next: {pers:.2f} "
+          f"(stocks: 0.09). Correlation of the real-time industry D (mean of all earlier "
+          f"meetings) with the next meeting's D: {nxt:.2f}."), ""]
+
+    # ---- 1. monthly characteristic ---------------------------------------------------
+    rtd = pd.Series(rt)
+    mends = R.groupby(R.index.to_period("M")).apply(lambda x: x.index.max())
+    LR = np.log1p(R.fillna(0)).groupby(R.index.to_period("M")).sum()
+    m1 = {}
+    for per in LR.index:
+        if per > pd.Period("2023-12", "M"):
+            continue
+        prior = [t for t in rtd.index if t < per.start_time]
+        prev = mends.get(per - 1)
+        if not prior or prev is None:
+            continue
+        hi, lo = legs(rtd[prior[-1]])
+        m1[per] = spread(np.expm1(LR.loc[per]), ME.loc[prev], ind_at(prev), hi, lo) * 100
+    s1 = pd.Series(m1)
+    fm = (1 + F).groupby(F.index.to_period("M")).prod() - 1
+    mm, tm, n = s17.tstat(s1, hac=6)
+    a, ta, _ = s17.tstat(s1, fm.reindex(s1.index) * 100, hac=6)
+    md += ["## 1. Duration as a standing characteristic (monthly, every month)", "",
+           (f"Top 10 minus bottom 10 industries on real-time D. {n} months "
+           f"({s1.index.min()} to {s1.index.max()})."), "",
+           "| spread | mean %/mo | t (HAC6) | FF5+Mom alpha | t |", "|---|---|---|---|---|",
+           f"| hi-lo | {mm:.2f} | {tm:.2f} | {a:.2f} | {ta:.2f} |", ""]
+
+    # ---- 2. pre-FOMC drift and 3. underreaction (need TAQ anchors) -------------------
+    anc = match_permno(taq.load_nbbo(), taq.load_link())
+    anc = anc[anc["mid_pre"].astype(float) > 0]
+    pre_sp, mkt, ev3 = {}, {}, {}
+    for t, g in anc.groupby("date"):
+        i = days.get_indexer([t])[0]
+        if i <= 0:
+            continue
+        pm = g["permno"].to_numpy()
+        mid = pd.Series(g["mid_pre"].astype(float).to_numpy(), index=pm)
+        pre = mid / P.iloc[i - 1].reindex(pm) - 1
+        c0 = P.iloc[i].reindex(pm) / mid - 1
+        pre = pre[pre.abs() <= MAX_ABS_RET]
+        c0 = c0[c0.abs() <= MAX_ABS_RET]
+        w = ME.iloc[i - 1]
+        ind = ind_at(t)
+        mkt[t] = s17.vw(pre, w.reindex(pre.index)) * 1e4
+        if t not in rt:
+            continue
+        hi, lo = legs(rt[t])
+        pre_sp[t] = spread(pre, w, ind, hi, lo) * 1e4
+        act = pd.Series({j: s17.vw(c0.reindex(ind.index[ind == j]),
+                                   w.reindex(ind.index[ind == j])) for j in rt[t].index})
+        res = (act - rt[t] * pden.loc[t].reindex(rt[t].index) / 9.75).dropna()
+        hi3, lo3 = legs(res)
+        ev3[t] = (ind, lo3, hi3)  # long low residual, short high residual
+    s2, mkt = pd.Series(pre_sp), pd.Series(mkt)
+    x2, t2, n2 = s17.tstat(s2)
+    xm, tmk, _nm = s17.tstat(mkt.reindex(s2.index))
+    md += ["## 2. Pre-FOMC drift by industry duration", "",
+           f"Day-(-1) close to 30 min before the statement, bp. {n2} meetings.", "",
+           "| | mean bp | t |", "|---|---|---|",
+           f"| market (VW, same meetings) | {xm:.1f} | {tmk:.2f} |",
+           f"| hi-lo industries | {x2:.1f} | {t2:.2f} |", ""]
+
+    ones = pd.Series(1.0, index=list(ev3))
+    rows3 = drift(ev3, CL, ME, F, ones, "all meetings")
+    mps = taq.fomc_meetings().set_index("day0")["mps"].reindex(list(ev3))
+    big = mps.abs() >= mps.abs().quantile(2 / 3)
+    rows3 += drift({t: v for t, v in ev3.items() if big.get(t, False)}, CL, ME, F, ones,
+                   "top third |surprise|")
+    md += ["## 3. Underreaction: drift after the industry day-0 residual", "",
+           ("Low-residual 10 industries minus high-residual 10, cumulative from the day-0 "
+           "close, %."), "",
+           "| sample | h | n | mean % | t | FF5+Mom alpha | t |", "|---|---|---|---|---|---|---|"]
+    md += rows_md(rows3) + [""]
+
+    # ---- 4. payrolls -----------------------------------------------------------------
+    y2 = fred.load(("DGS2",))["DGS2"].dropna()
+    y2.index = pd.to_datetime(y2.index)
+    dy = y2.diff() * 100
+    fr = [d for d in pd.date_range("2003-10-01", "2023-12-31", freq="WOM-1FRI")
+          if d in days and pd.notna(dy.get(d))]
+
+    def day0(dates):
+        sp, ev = {}, {}
+        for t in dates:
+            prior = [m for m in rtd.index if m <= t]
+            if not prior:
+                continue
+            sig = rt[t] if t in rt else rtd[prior[-1]]
+            hi, lo = legs(sig)
+            i = days.get_indexer([t])[0]
+            ind = ind_at(t)
+            sp[t] = spread(R.iloc[i], ME.iloc[i - 1], ind, hi, lo) * 100
+            ev[t] = (ind, hi, lo)
+        return pd.Series(sp), ev
+
+    sp4, ev4 = day0(fr)
+    spf, _ = day0([t for t in rt if pd.notna(dy.get(t))])
+    reg = sm.OLS(sp4, sm.add_constant(dy.reindex(sp4.index))).fit()
+    regf = sm.OLS(spf, sm.add_constant(dy.reindex(spf.index))).fit()
+    sgn = -np.sign(dy.reindex(sp4.index)).replace(0, np.nan)
+    rows4 = drift(ev4, CL, ME, F, sgn, "signed by -sign(dDGS2)")
+    md += ["## 4. Payrolls days (first Friday)", "",
+           "Hi-lo industries on real-time D, close-to-close.", "",
+           "| day 0 | slope (%) on dDGS2 (bp) | t | R2 | n |", "|---|---|---|---|---|",
+           (f"| payrolls | {reg.params.iloc[1]:.4f} | {reg.tvalues.iloc[1]:.2f} | "
+           f"{reg.rsquared:.2f} | {len(sp4)} |"),
+           (f"| FOMC (same sort) | {regf.params.iloc[1]:.4f} | {regf.tvalues.iloc[1]:.2f} | "
+           f"{regf.rsquared:.2f} | {len(spf)} |"), "",
+           "Drift after payrolls, days 1..h from the day-0 close, %:", "",
+           "| sign | h | n | mean % | t | FF5+Mom alpha | t |", "|---|---|---|---|---|---|---|"]
+    md += rows_md(rows4) + [""]
+
+    head = ["# Exploratory trades on industry portfolios (not part of the locked results)",
+            "", "Generated by `scripts/18_explore_portfolios.py`; see its docstring.", ""]
+    OUT.write_text("\n".join(head + md))
+    print("\n".join(md))
+
+
+if __name__ == "__main__":
+    main()
