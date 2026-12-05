@@ -100,6 +100,13 @@ Tick boxes as work lands; open a GitHub issue per bullet when someone picks it u
   applied to the intraday shock, and not the Chabi-Yo-Loudis series (V.B) reproduces X.
   The 0.514 calibration stays the replication. The only route left is asking Chen for code
   or his dER_M series.
+- **Exploratory, 2026-12-05 (not part of the locked results; `make explore`,
+  `scripts/17_explore_trades.py`, `results/tables/explore_trades.md`):** four cheap trades on
+  the extended Chen D, none significant: duration as a monthly characteristic (10-1 -0.32%/mo,
+  t -1.4; alpha t -0.7), pre-FOMC drift by duration (market +23 bp t 4.0, the known
+  pre-FOMC drift; 10-1 -7 bp t -1.0), drift after the day-0 residual (best t 1.6), and payroll
+  days (day-0 slope on dDGS2 t -1.0; drift |t| < 0.8). Stock-level D rank barely persists
+  across meetings (rank autocorrelation 0.09), so any stock sort on it is mostly noise.
 
 ## Design decisions after M2 (2026-11-20 and 2026-11-24, Seth)
 - **Estimate on portfolios, not stocks.** From M3 on, durations are estimated for
