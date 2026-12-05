@@ -1,0 +1,41 @@
+family,test,status,n,mean,unit,t,alpha t,source,MDE,max |t|
+M5 variants,"B/M 10-1, hold 5, sign",locked,162.0,0.1001,% per trade,0.3485,0.134,m5_trade_variants.csv,0.8042467718794835,0.3485
+M5 variants,"B/M 10-1, hold 5, scaled",locked,146.0,0.0338,% per trade,0.1051,0.0782,m5_trade_variants.csv,,0.1051
+M5 variants,"B/M 10-1, hold 5, top third",locked,40.0,0.2385,% per trade,0.4834,0.9837,m5_trade_variants.csv,1.381464625568887,0.9837
+M5 variants,"B/M 10-1, hold 10, sign",locked,162.0,0.0913,% per trade,0.2323,0.1308,m5_trade_variants.csv,1.100473525613431,0.2323
+M5 variants,"B/M 10-1, hold 10, scaled",locked,146.0,0.2485,% per trade,0.685,0.629,m5_trade_variants.csv,1.0157664233576642,0.685
+M5 variants,"B/M 10-1, hold 10, top third",locked,40.0,0.6326,% per trade,1.0766,1.0513,m5_trade_variants.csv,1.645253576072822,1.0766
+M5 variants,"B/M 10-1, hold 20, sign",locked,162.0,0.6446,% per trade,0.9274,0.6108,m5_trade_variants.csv,1.9461720940263096,0.9274
+M5 variants,"B/M 10-1, hold 20, scaled",locked,146.0,0.7697,% per trade,0.9685,1.2489,m5_trade_variants.csv,2.225255549819308,1.2489
+M5 variants,"B/M 10-1, hold 20, top third",locked,40.0,1.7428,% per trade,0.9986,1.0561,m5_trade_variants.csv,4.886681353895453,1.0561
+M5 variants,"Industry hi-lo, hold 5, sign",locked,138.0,0.0526,% per trade,0.2899,-0.2502,m5_trade_variants.csv,0.508037254225595,0.2899
+M5 variants,"Industry hi-lo, hold 5, scaled",locked,138.0,-0.1657,% per trade,-0.4633,-0.9641,m5_trade_variants.csv,1.0014245629181953,0.9641
+M5 variants,"Industry hi-lo, hold 5, top third",locked,38.0,-0.0376,% per trade,-0.0961,-0.1099,m5_trade_variants.csv,,0.1099
+M5 variants,"Industry hi-lo, hold 10, sign",locked,138.0,0.0994,% per trade,0.4728,0.6576,m5_trade_variants.csv,0.588663282571912,0.6576
+M5 variants,"Industry hi-lo, hold 10, scaled",locked,138.0,-0.0635,% per trade,-0.1854,-0.1997,m5_trade_variants.csv,,0.1997
+M5 variants,"Industry hi-lo, hold 10, top third",locked,38.0,-0.028,% per trade,-0.0683,-0.0768,m5_trade_variants.csv,,0.0768
+M5 variants,"Industry hi-lo, hold 20, sign",locked,138.0,-0.0237,% per trade,-0.0773,-0.1172,m5_trade_variants.csv,,0.1172
+M5 variants,"Industry hi-lo, hold 20, scaled",locked,138.0,-0.1519,% per trade,-0.3105,-0.3196,m5_trade_variants.csv,1.3697906602254428,0.3196
+M5 variants,"Industry hi-lo, hold 20, top third",locked,38.0,0.0216,% per trade,0.0352,-0.5237,m5_trade_variants.csv,,0.5237
+M5 main: duration-sorted industries,"Chen sort, 0c->5",locked,137.0,0.03,% per trade,0.22,0.65,m5_duration_trade.md,0.3818181818181818,0.65
+M5 main: duration-sorted industries,"Chen sort, 0c->20",locked,137.0,0.11,% per trade,0.37,-0.05,m5_duration_trade.md,0.8324324324324325,0.37
+M5 main: duration-sorted industries,"Regression sort, 0c->5",locked,138.0,0.05,% per trade,0.27,-0.28,m5_duration_trade.md,0.5185185185185185,0.28
+M5 main: duration-sorted industries,"Regression sort, 0c->20",locked,138.0,0.08,% per trade,0.27,0.39,m5_duration_trade.md,0.8296296296296295,0.39
+Equity curve (steepener),curve trade 0c->5,appendix (PR 19),133.0,0.07,% per trade,0.7,0.67,ext_curve.md,0.28,0.7
+Equity curve (steepener),curve trade 0c->20,appendix (PR 19),133.0,0.01,% per trade,0.07,0.16,ext_curve.md,,0.16
+Chen Table 2 premium,"decile 10-1, next month, 162 meetings",post-lock exploratory,154.0,-0.39,% per month,-1.6,-1.7,memo Wcaa5HiK8KvhSMWSUHe8pS,0.6825,1.7
+Chen Table 2 premium,"holding curve days 1-21 (largest, day 20)",post-lock exploratory,137.0,-0.39,% per trade,-1.4,-1.2,memo Wcaa5HiK8KvhSMWSUHe8pS,0.78,1.4
+Monthly characteristic,"stocks, avg of last 4 meetings",post-lock exploratory,,-0.32,% per month,-1.4,-0.7,memo Wcaa5HiK8KvhSMWSUHe8pS,0.64,1.4
+Monthly characteristic,"industries, mean of past meetings",post-lock exploratory,,0.01,% per month,0.0,,memo Wcaa5HiK8KvhSMWSUHe8pS,,0.0
+Pre-FOMC drift by duration,stocks,post-lock exploratory,,-0.07,% per trade,-1.0,,memo Wcaa5HiK8KvhSMWSUHe8pS,0.196,1.0
+Pre-FOMC drift by duration,industries hi-lo,post-lock exploratory,,-0.13,% per trade,-2.3,,memo Wcaa5HiK8KvhSMWSUHe8pS,0.1582608695652174,2.3
+Residual (underreaction) drift,"stocks, best horizon",post-lock exploratory,,,% per trade,1.6,,memo Wcaa5HiK8KvhSMWSUHe8pS,,1.6
+Residual (underreaction) drift,"industries, best horizon",post-lock exploratory,,,% per trade,-1.9,,memo Wcaa5HiK8KvhSMWSUHe8pS,,1.9
+Industry signal windows,"main trade, best of 8/16/EWMA",post-lock exploratory,,,% per trade,1.7,,memo Wcaa5HiK8KvhSMWSUHe8pS,,1.7
+Payrolls,"drift days 1-20, industries",post-lock exploratory,,,% per trade,0.8,,memo Wcaa5HiK8KvhSMWSUHe8pS,,0.8
+Payrolls,"open to close, industries",post-lock exploratory,,,% per trade,0.3,,memo Wcaa5HiK8KvhSMWSUHe8pS,,0.3
+Payrolls,"open to close, best window (8 meetings)",post-lock exploratory,,,% per trade,2.5,,memo Wcaa5HiK8KvhSMWSUHe8pS,,2.5
+Beta-neutral EWMA stock D,"decile 10-1, next month",post-lock exploratory,154.0,0.19,% per month,0.43,-0.18,explore_ewma_duration.md (PR 21),1.2372093023255812,0.43
+Beta-neutral EWMA stock D,"decile 10-1, every month",post-lock exploratory,232.0,0.16,% per month,0.43,0.59,explore_ewma_duration.md (PR 21),1.041860465116279,0.59
+Fama-MacBeth,Chen D (EWMA fit) slope,post-lock exploratory,232.0,0.08,% per month,0.6,,explore_ewma_duration.md (PR 21),0.3733333333333333,0.6
+Fama-MacBeth,"Chen D (EWMA of trimmed D) slope, + size",post-lock exploratory,235.0,-0.26,% per month,-1.97,,explore_ewma_duration.md (PR 21),0.3695431472081218,1.97

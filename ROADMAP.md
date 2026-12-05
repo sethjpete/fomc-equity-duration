@@ -298,3 +298,27 @@ adds daily CRSP closes. VW buy-and-hold portfolios (`make horizons`,
 
 ## M7. Paper
 - [ ] Move the writeup to LaTeX in `paper/`, tables generated from `results/`
+
+## M8. Noise and the null ledger (closing module, Seth 2026-12-05)
+Locked results are unchanged. M8 closes the project: it measures how noisy the duration
+estimates are, compares our simple regression with Chen's measure, and collects every trade
+we tried in one table. No new measures and no new trades. `make noise`,
+`scripts/20_noise_and_nulls.py`, `results/tables/m8_noise_and_nulls.md`,
+`results/tables/m8_null_ledger.csv`. Needs `data/processed/chen_ext_D.parquet` (`make durtrade`).
+- [x] **Noise.** Odd vs even meetings, Spearman-Brown. Stocks: the stable signal in one
+      meeting's estimate is about 2-3% (Chen D ours and his posted); lag-1 persistence 0.08
+      decays to 0.03 by 16-40 meetings, so most of it is short-lived. Reaching 50%
+      reliability takes about 40 meetings for Chen D and 200+ for a stock's regression slope
+      (we have 162). FF49 industries: full-sample reliability 0.81 (Chen), 0.90 (b), 0.93
+      (delta); ex Gold 0.75 / 0.79 / 0.53; 50% reliability after about 17-45 meetings.
+      Characteristic deciles: Chen D reliable (0.79), regression b not at all (split-half
+      -0.16): the deciles do not differ in their rate response beyond noise.
+- [x] **Regression vs Chen.** Not the same thing. FF49 ex Gold: corr -0.17 (rank -0.09);
+      Chen D falls with beta (-0.50), b rises with it (0.82). With beta partialled out they
+      agree moderately on industries (0.43-0.59; Chen vs delta 0.5-0.6, 0.7-0.8 corrected for
+      noise), not on characteristic deciles (Chen vs delta 0.05-0.15).
+- [x] **Null ledger.** 40 trades: 3 raw t > 1.96 (chance about 2), 0 of 29 alpha t;
+      largest |t| 2.5 (a best-of-windows payroll row), below the 2.4 median maximum of 40
+      null t-stats. 20-day industry trades could detect about 0.7-0.9% per trade.
+- [x] Write-up: `docs/m8_noise_and_nulls.md`. Stock sorts
+      fail on noise; industry sorts are reliable but no return effect above the MDE exists.
