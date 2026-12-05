@@ -54,6 +54,7 @@ vardenom:           ## Research (not a main result): can Chen's VAR dER_M be rep
 
 explore:            ## Exploratory (not part of the locked results): duration persistence and four cheap industry trades
 	$(PY) scripts/18_explore_portfolios.py
+	$(PY) scripts/19_ewma_duration.py
 
 test:
 	$(PY) -m pytest -q

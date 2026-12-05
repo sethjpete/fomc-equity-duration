@@ -108,6 +108,10 @@ Tick boxes as work lands; open a GitHub issue per bullet when someone picks it u
   payroll-day hi-lo falls with the 2-year yield (t about -3) but that move is already in the
   opening price. Everything tried and what not to retry:
   https://claude.ai/artifact/Wcaa5HiK8KvhSMWSUHe8pS
+  Market-adjusted stock duration (`scripts/19_ewma_duration.py`): EWMA (half-life 8) slope
+  of the beta-adjusted 40-min return on MPS predicts the next meeting's response (rank corr
+  0.05, t 5.3; 0.12 on big surprises) but its 10-1 earns nothing (next month 0.19%/mo t 0.4;
+  every month FF5+Mom alpha t 0.6).
 
 ## Design decisions after M2 (2026-11-20 and 2026-11-24, Seth)
 - **Estimate on portfolios, not stocks.** From M3 on, durations are estimated for
