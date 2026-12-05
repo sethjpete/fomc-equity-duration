@@ -1,6 +1,6 @@
 PY ?= python
 
-.PHONY: install data data-free data-wrds report replicate data-taq intraday portfolios horizons charmodel headline variants chenports durtrade calcheck vardenom explore test lint
+.PHONY: install data data-free data-wrds report replicate data-taq intraday portfolios horizons charmodel headline variants chenports durtrade calcheck vardenom explore noise test lint
 
 install:            ## editable install (includes wrds) + dev tools
 	$(PY) -m pip install -e ".[dev]"
@@ -54,6 +54,9 @@ vardenom:           ## Research (not a main result): can Chen's VAR dER_M be rep
 
 explore:            ## Exploratory (not part of the locked results): duration persistence and four cheap industry trades
 	$(PY) scripts/18_explore_portfolios.py
+
+noise:              ## M8 closing module: estimate noise, regression vs Chen, null ledger
+	$(PY) scripts/20_noise_and_nulls.py
 
 test:
 	$(PY) -m pytest -q
