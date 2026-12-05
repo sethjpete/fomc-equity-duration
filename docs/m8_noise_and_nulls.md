@@ -11,9 +11,12 @@ Two different things stop a duration trade, and they apply at different levels.
 - **Stocks: the estimate is almost all noise.** One meeting's 40-minute response tells you
   very little about a stock's duration. That holds for Chen's ratio, for his own posted
   estimates and for our regression slope. A sort on it is close to random.
-- **Industries: the estimate is reliable, but there is no return to earn.** Averaged over
-  many meetings, industry durations are stable: odd and even meetings rank industries much
-  the same. The sorts built from them still earn nothing. With about 140 meetings and 20-day
+- **Industries: noisy in one meeting, usable only when averaged, and still no return to
+  earn.** One meeting's industry estimate is also only about 3% signal, so meeting-to-meeting
+  correlations are low (0.14). Averaging cancels the noise: the mean of about 80 meetings
+  ranks industries much like the mean of the other 80 (0.68). The real-time sort averages
+  the past meetings, so it starts at roughly 40% signal (24 meetings) and reaches 70-80%
+  only late in the sample. The sorts built from them still earn nothing. With about 140 meetings and 20-day
   holds, the smallest effect we could reliably detect is roughly 0.7-0.9% per trade. So the
   honest conclusion is "no return effect of that size", not "the signal was too weak to see".
 
@@ -31,6 +34,10 @@ number of meetings you must average before the estimate is half signal.
 | Stock, regression slope on MPS | under 1% | 200+ (more than we have) |
 | FF49 industry, Chen D | about 3% | about 30 (ex Gold 45) |
 | FF49 industry, regression slope | about 6% | about 17 (ex Gold 45) |
+
+"Reliability" here always means the reliability of an average. The same industry estimate
+that is 3% signal in one meeting is about 40% signal averaged over 24 meetings, 70% over 80
+and 80% over all 162 (Spearman-Brown).
 
 The often-quoted single-meeting persistence (0.08 for stocks, 0.14 for industries) overstates
 the stable part. It falls to about 0.03 (stocks) and 0.06 (industries) once the meetings are
@@ -130,9 +137,9 @@ windows. Sources: the results tables named in `m8_null_ledger.csv` and the post-
 
 ## What we would say in the paper
 
-Duration estimated from FOMC announcements is a real pricing fact at the industry level, and
-it is stable enough to sort on. It is not a trading signal. At the stock level, the estimates
-are too noisy to rank on with any 20-year sample. At the industry level, they are reliable,
-but no post-announcement, monthly or pre-announcement return pattern larger than about 1% per
+Duration estimated from FOMC announcements is a real pricing fact at the industry level once
+it is averaged over many meetings, and the average is stable enough to sort on. It is not a trading signal. At the stock level, the estimates
+are too noisy to rank on with any 20-year sample. At the industry level, averages over many meetings are
+usable, but no post-announcement, monthly or pre-announcement return pattern larger than about 1% per
 trade exists to exploit. Chen's measure and the simple regression answer different questions,
 and much of the difference is how each treats beta.

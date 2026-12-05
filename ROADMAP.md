@@ -321,4 +321,6 @@ we tried in one table. No new measures and no new trades. `make noise`,
       largest |t| 2.5 (a best-of-windows payroll row), below the 2.4 median maximum of 40
       null t-stats. 20-day industry trades could detect about 0.7-0.9% per trade.
 - [x] Write-up: `docs/m8_noise_and_nulls.md`. Stock sorts
-      fail on noise; industry sorts are reliable but no return effect above the MDE exists.
+      fail on noise; industry estimates are also ~3% signal per meeting but
+      usable when averaged (~0.4 at 24 meetings, ~0.8 at 162); still no return effect above
+      the MDE.
