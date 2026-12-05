@@ -30,3 +30,15 @@ By decile (averages over meetings): median D and mean beta, to check the sort is
 | median D | -0.08 | -0.05 | -0.03 | -0.02 | -0.01 | -0.01 | 0.00 | 0.01 | 0.02 | 0.04 |
 | mean beta | 1.49 | 1.36 | 1.27 | 1.21 | 1.16 | 1.14 | 1.12 | 1.09 | 1.09 | 1.17 |
 | next-month VW % | 0.57 | 0.97 | 1.08 | 1.18 | 1.00 | 1.19 | 0.98 | 0.75 | 0.95 | 0.76 |
+
+
+## Fama-MacBeth: monthly excess return on market beta and Chen D
+
+Each month, OLS across stocks (equal-weighted); Chen D enters as its cross-sectional rank in [0, 1], so its slope is roughly a top-minus-bottom return in %/month. Mean monthly slopes, HAC(6) t in parentheses.
+
+| model | months | avg stocks | intercept | beta | Chen D | log size |
+|---|---|---|---|---|---|---|
+| Chen D (EWMA fit) | 232 | 1269 | 0.62 (2.79) | 0.26 (0.72) | 0.08 (0.60) |  |
+| Chen D (EWMA fit) + size | 232 | 1265 | 1.07 (1.17) | 0.22 (0.61) | 0.10 (0.69) | -0.03 (-0.53) |
+| Chen D (EWMA of trimmed D) | 235 | 1283 | 0.83 (3.28) | 0.17 (0.47) | -0.21 (-1.37) |  |
+| Chen D (EWMA of trimmed D) + size | 235 | 1280 | 1.66 (1.92) | 0.11 (0.32) | -0.26 (-1.97) | -0.05 (-0.97) |

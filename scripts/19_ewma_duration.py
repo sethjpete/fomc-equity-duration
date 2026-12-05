@@ -17,6 +17,16 @@ single-meeting noise.
   and held every month (sort at the latest meeting); 10-1 raw, CAPM and FF5+Mom alphas,
   HAC(6).
 
+Part 2 (Seth, 2026-12-05: "use Chen's and market beta, fit Chen, add it as a feature"):
+- Chen D fitted per stock as an EWMA regression of Chen's own equation over past meetings,
+      r_i,s = (D_i / 9.75) * den_i,s,  den = beta * dER_M + (1 - beta) * dRf,
+      D_i,t = 9.75 * sum_s w_s r_i,s den_i,s / sum_s w_s den_i,s^2   (half-life 8, >= 8 obs),
+  plus the plain EWMA of Chen's trimmed per-meeting D as a check.
+- Fama-MacBeth: each month, cross-sectional OLS of the stock's excess return (%) on market
+  beta (Chen's beta) and Chen D (cross-sectional rank scaled to [0, 1], so the slope is a
+  top-minus-bottom return), with and without log size; features from the latest meeting
+  before the month. HAC(6) t-stats on the monthly slopes.
+
 Universe: non-micro stocks in data/processed/chen_ext_D.parquet (no Chen [1, 300] trim, which
 is specific to his ratio). Run: python scripts/19_ewma_duration.py
 Writes results/tables/explore_ewma_duration.md.
@@ -30,6 +40,7 @@ from pathlib import Path
 
 import numpy as np
 import pandas as pd
+import statsmodels.api as sm
 
 from fomcdur.config import PROCESSED
 from fomcdur.data import french, taq
@@ -82,6 +93,79 @@ def spread_stats(s: pd.Series, fm: pd.DataFrame, lab: str) -> dict:
     a, ta, _ = s18.tstat(s, X[s18.FAC], hac=6)
     return {"design": lab, "n": n, "raw": m, "t": t, "capm": c, "t_capm": tc,
             "ff5mom": a, "t_ff5mom": ta}
+
+
+def ewma_slope(y: pd.DataFrame, x: pd.DataFrame, half_life: float = HALF_LIFE,
+               min_obs: int = MIN_OBS) -> pd.DataFrame:
+    """meetings x stocks: EWMA no-intercept slope of y on x, meetings up to each row."""
+    lam = 0.5 ** (1 / half_life)
+    Y, X = y.to_numpy(float), x.reindex_like(y).to_numpy(float)
+    num, den, cnt = (np.zeros(Y.shape[1]) for _ in range(3))
+    out = np.full(Y.shape, np.nan)
+    for i in range(len(Y)):
+        obs = np.isfinite(Y[i]) & np.isfinite(X[i])
+        num = lam * num + np.where(obs, Y[i] * X[i], 0.0)
+        den = lam * den + np.where(obs, X[i] ** 2, 0.0)
+        cnt = cnt + obs
+        ok = (cnt >= min_obs) & (den > 0)
+        out[i, ok] = num[ok] / den[ok]
+    return pd.DataFrame(out, index=y.index, columns=y.columns)
+
+
+def fama_macbeth(e: pd.DataFrame, mps: pd.Series, R, ME, F) -> list[str]:
+    r40 = e.pivot_table(index="date", columns="permno", values="ret").sort_index()
+    den = e.pivot_table(index="date", columns="permno", values="denom").reindex(r40.index)
+    beta = e.pivot_table(index="date", columns="permno", values="beta").reindex(r40.index)
+    kept = e[e["kept"].fillna(False).astype(bool)]
+    dk = kept.pivot_table(index="date", columns="permno", values="D").reindex(r40.index)
+    feats = {"Chen D (EWMA fit)": 9.75 * ewma_slope(r40, den),
+             "Chen D (EWMA of trimmed D)": dk.ewm(halflife=HALF_LIFE, min_periods=4).mean()}
+    LR = np.log1p(R.fillna(0)).groupby(R.index.to_period("M")).sum()
+    mr = np.expm1(LR) * 100
+    rf = F["RF"].groupby(F.index.to_period("M")).apply(lambda x: (1 + x).prod() - 1) * 100
+    mends = R.groupby(R.index.to_period("M")).apply(lambda x: x.index.max())
+    meets = r40.index
+    out = ["", "## Fama-MacBeth: monthly excess return on market beta and Chen D", "",
+           ("Each month, OLS across stocks (equal-weighted); Chen D enters as its "
+           "cross-sectional rank in [0, 1], so its slope is roughly a top-minus-bottom return "
+           "in %/month. Mean monthly slopes, HAC(6) t in parentheses."), "",
+           "| model | months | avg stocks | intercept | beta | Chen D | log size |",
+           "|---|---|---|---|---|---|---|"]
+    for name, Dm in feats.items():
+        for with_size in (False, True):
+            coefs, nstk = [], []
+            for per in mr.index:
+                if per > pd.Period("2023-12", "M"):
+                    continue
+                prior = meets[meets < per.start_time]
+                prev = mends.get(per - 1)
+                if len(prior) == 0 or prev is None:
+                    continue
+                t = prior[-1]
+                X = pd.DataFrame({"beta": beta.loc[t], "D": Dm.loc[t]})
+                if with_size:
+                    X["size"] = np.log(ME.loc[prev].reindex(X.index))
+                X["y"] = mr.loc[per].reindex(X.index) - rf.get(per, 0.0)
+                X = X.replace([np.inf, -np.inf], np.nan).dropna()
+                if len(X) < 200:
+                    continue
+                X["D"] = X["D"].rank(pct=True)
+                b = sm.OLS(X["y"], sm.add_constant(X.drop(columns="y"))).fit().params
+                coefs.append(b.rename(per))
+                nstk.append(len(X))
+            C = pd.DataFrame(coefs)
+            cell = {}
+            for c in ("const", "beta", "D", "size"):
+                if c in C:
+                    m, tt, _ = s18.tstat(C[c], hac=6)
+                    cell[c] = f"{m:.2f} ({tt:.2f})"
+                else:
+                    cell[c] = ""
+            lab = name + (" + size" if with_size else "")
+            out.append(f"| {lab} | {len(C)} | {np.mean(nstk):.0f} | {cell['const']} | "
+                       f"{cell['beta']} | {cell['D']} | {cell['size']} |")
+    out.append("")
+    return out
 
 
 def main() -> None:
@@ -182,6 +266,7 @@ def main() -> None:
            "| mean beta | " + " | ".join(f"{b[q]:.2f}" for q in range(1, 11)) + " |",
            "| next-month VW % | " + " | ".join(f"{NX[q].mean():.2f}" for q in range(1, 11))
            + " |", ""]
+    md += fama_macbeth(e, mps, R, ME, F)
     OUT.write_text("\n".join(md))
     print("\n".join(md))
 
