@@ -52,10 +52,8 @@ calcheck:           ## Validity: leave-one-out dER_M calibration and k sensitivi
 vardenom:           ## Research (not a main result): can Chen's VAR dER_M be reproduced? (--pull first for minute ETF data)
 	$(PY) scripts/16_var_denominator.py
 
-explore:            ## Exploratory (not part of the locked results): four cheap trades on the Chen D
-	$(PY) scripts/17_explore_trades.py
+explore:            ## Exploratory (not part of the locked results): duration persistence and four cheap industry trades
 	$(PY) scripts/18_explore_portfolios.py
-	$(PY) scripts/19_explore_payrolls_open.py
 
 test:
 	$(PY) -m pytest -q
