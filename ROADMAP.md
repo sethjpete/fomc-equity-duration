@@ -111,6 +111,12 @@ Tick boxes as work lands; open a GitHub issue per bullet when someone picks it u
   `results/tables/explore_portfolios.md`): industry D persists only a little (0.13 meeting to
   meeting; real-time mean vs next 0.30). Monthly and post-FOMC drift null; hi-lo pre-FOMC
   drift -13 bp (t -2.3); payroll-day hi-lo falls with dDGS2 (t -2.9) but no drift after.
+  Signal windows (`--signal roll8|roll16|ewm8`) change nothing material (post-FOMC trade best
+  t 1.7). Payrolls from the open (`scripts/19_explore_payrolls_open.py`, CRSP open prices in
+  data/raw/crsp_open/, pulled once via `scratch/var_solve/pull_open_prices.py`): the hi-lo
+  reaction to the overnight Treasury ETF move is mostly in the opening price (IEF t 4.2,
+  R2 0.13); open-to-close trade ~0 with the expanding sort (t 0.3), 0.10%/event t 2.5 with
+  the 8-meeting sort. Not robust across specs.
 
 ## Design decisions after M2 (2026-11-20 and 2026-11-24, Seth)
 - **Estimate on portfolios, not stocks.** From M3 on, durations are estimated for
