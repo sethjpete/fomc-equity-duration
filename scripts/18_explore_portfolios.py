@@ -126,7 +126,7 @@ def main() -> None:
     pe, pden = {}, {}
     for t, g in k.groupby("date"):
         ind = ind_at(t)
-        g = g[g["permno"].isin(ind.index)].assign(ind=lambda x: x["permno"].map(ind))
+        g = g[g["permno"].isin(ind.index)].assign(ind=g["permno"].map(ind))
         pe[t] = g.groupby("ind").apply(lambda x: s17.vw(x["D"], x["me"]))
         pden[t] = g.groupby("ind").apply(lambda x: s17.vw(x["denom"], x["me"]))
     pe, pden = pd.DataFrame(pe).T.sort_index(), pd.DataFrame(pden).T.sort_index()

@@ -54,6 +54,7 @@ vardenom:           ## Research (not a main result): can Chen's VAR dER_M be rep
 
 explore:            ## Exploratory (not part of the locked results): four cheap trades on the Chen D
 	$(PY) scripts/17_explore_trades.py
+	$(PY) scripts/18_explore_portfolios.py
 
 test:
 	$(PY) -m pytest -q

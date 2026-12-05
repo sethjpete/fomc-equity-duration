@@ -106,7 +106,11 @@ Tick boxes as work lands; open a GitHub issue per bullet when someone picks it u
   t -1.4; alpha t -0.7), pre-FOMC drift by duration (market +23 bp t 4.0, the known
   pre-FOMC drift; 10-1 -7 bp t -1.0), drift after the day-0 residual (best t 1.6), and payroll
   days (day-0 slope on dDGS2 t -1.0; drift |t| < 0.8). Stock-level D rank barely persists
-  across meetings (rank autocorrelation 0.09), so any stock sort on it is mostly noise.
+  across meetings (rank autocorrelation 0.09; Chen's own posted D 0.07, so not our dER_M).
+  Same four on FF49 industries (`scripts/18_explore_portfolios.py`,
+  `results/tables/explore_portfolios.md`): industry D persists only a little (0.13 meeting to
+  meeting; real-time mean vs next 0.30). Monthly and post-FOMC drift null; hi-lo pre-FOMC
+  drift -13 bp (t -2.3); payroll-day hi-lo falls with dDGS2 (t -2.9) but no drift after.
 
 ## Design decisions after M2 (2026-11-20 and 2026-11-24, Seth)
 - **Estimate on portfolios, not stocks.** From M3 on, durations are estimated for
