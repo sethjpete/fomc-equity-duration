@@ -75,6 +75,59 @@ pre-FOMC drift, residual drift, signal windows, payrolls, beta-neutral EWMA, Fam
 - The one robust new fact is not a trade. On payroll days, high-duration industries fall when
   the 2-year yield jumps (t about -3). That move is already in the opening price.
 
+### Every trade we tried
+
+Status: **locked** = main results (M5); **appendix** = the equity-curve extension (PR 19);
+**post-lock exploratory** = work after the lock (PRs 20-21). Mean is gross: % per trade for
+event trades, % per month for monthly sorts. Alpha t is against FF5 + Mom. MDE is the
+minimum detectable effect, 2.8 x se (5% two-sided, 80% power), with se backed out from mean
+and t. It is blank where the mean is not reported or |t| < 0.2, because there the
+back-out is unstable. Rows marked "best" are already the best of several horizons or
+windows. Sources: the results tables named in `m8_null_ledger.csv` and the post-lock memo.
+
+| # | family | trade | status | n | mean | unit | t | alpha t | MDE |
+|---|---|---|---|---|---|---|---|---|---|
+| 1 | M5 variants | B/M 10-1, hold 5, sign | locked | 162 | 0.10 | % per trade | 0.35 | 0.13 | 0.80 |
+| 2 | M5 variants | B/M 10-1, hold 5, scaled | locked | 146 | 0.03 | % per trade | 0.11 | 0.08 |  |
+| 3 | M5 variants | B/M 10-1, hold 5, top third | locked | 40 | 0.24 | % per trade | 0.48 | 0.98 | 1.38 |
+| 4 | M5 variants | B/M 10-1, hold 10, sign | locked | 162 | 0.09 | % per trade | 0.23 | 0.13 | 1.10 |
+| 5 | M5 variants | B/M 10-1, hold 10, scaled | locked | 146 | 0.25 | % per trade | 0.69 | 0.63 | 1.02 |
+| 6 | M5 variants | B/M 10-1, hold 10, top third | locked | 40 | 0.63 | % per trade | 1.08 | 1.05 | 1.65 |
+| 7 | M5 variants | B/M 10-1, hold 20, sign | locked | 162 | 0.64 | % per trade | 0.93 | 0.61 | 1.95 |
+| 8 | M5 variants | B/M 10-1, hold 20, scaled | locked | 146 | 0.77 | % per trade | 0.97 | 1.25 | 2.23 |
+| 9 | M5 variants | B/M 10-1, hold 20, top third | locked | 40 | 1.74 | % per trade | 1.00 | 1.06 | 4.89 |
+| 10 | M5 variants | Industry hi-lo, hold 5, sign | locked | 138 | 0.05 | % per trade | 0.29 | -0.25 | 0.51 |
+| 11 | M5 variants | Industry hi-lo, hold 5, scaled | locked | 138 | -0.17 | % per trade | -0.46 | -0.96 | 1.00 |
+| 12 | M5 variants | Industry hi-lo, hold 5, top third | locked | 38 | -0.04 | % per trade | -0.10 | -0.11 |  |
+| 13 | M5 variants | Industry hi-lo, hold 10, sign | locked | 138 | 0.10 | % per trade | 0.47 | 0.66 | 0.59 |
+| 14 | M5 variants | Industry hi-lo, hold 10, scaled | locked | 138 | -0.06 | % per trade | -0.19 | -0.20 |  |
+| 15 | M5 variants | Industry hi-lo, hold 10, top third | locked | 38 | -0.03 | % per trade | -0.07 | -0.08 |  |
+| 16 | M5 variants | Industry hi-lo, hold 20, sign | locked | 138 | -0.02 | % per trade | -0.08 | -0.12 |  |
+| 17 | M5 variants | Industry hi-lo, hold 20, scaled | locked | 138 | -0.15 | % per trade | -0.31 | -0.32 | 1.37 |
+| 18 | M5 variants | Industry hi-lo, hold 20, top third | locked | 38 | 0.02 | % per trade | 0.04 | -0.52 |  |
+| 19 | M5 main: duration-sorted industries | Chen sort, 0c->5 | locked | 137 | 0.03 | % per trade | 0.22 | 0.65 | 0.38 |
+| 20 | M5 main: duration-sorted industries | Chen sort, 0c->20 | locked | 137 | 0.11 | % per trade | 0.37 | -0.05 | 0.83 |
+| 21 | M5 main: duration-sorted industries | Regression sort, 0c->5 | locked | 138 | 0.05 | % per trade | 0.27 | -0.28 | 0.52 |
+| 22 | M5 main: duration-sorted industries | Regression sort, 0c->20 | locked | 138 | 0.08 | % per trade | 0.27 | 0.39 | 0.83 |
+| 23 | Equity curve (steepener) | curve trade 0c->5 | appendix (PR 19) | 133 | 0.07 | % per trade | 0.70 | 0.67 | 0.28 |
+| 24 | Equity curve (steepener) | curve trade 0c->20 | appendix (PR 19) | 133 | 0.01 | % per trade | 0.07 | 0.16 |  |
+| 25 | Chen Table 2 premium | decile 10-1, next month, 162 meetings | post-lock exploratory | 154 | -0.39 | % per month | -1.60 | -1.70 | 0.68 |
+| 26 | Chen Table 2 premium | holding curve days 1-21 (largest, day 20) | post-lock exploratory | 137 | -0.39 | % per trade | -1.40 | -1.20 | 0.78 |
+| 27 | Monthly characteristic | stocks, avg of last 4 meetings | post-lock exploratory |  | -0.32 | % per month | -1.40 | -0.70 | 0.64 |
+| 28 | Monthly characteristic | industries, mean of past meetings | post-lock exploratory |  | 0.01 | % per month | 0.00 |  |  |
+| 29 | Pre-FOMC drift by duration | stocks | post-lock exploratory |  | -0.07 | % per trade | -1.00 |  | 0.20 |
+| 30 | Pre-FOMC drift by duration | industries hi-lo | post-lock exploratory |  | -0.13 | % per trade | -2.30 |  | 0.16 |
+| 31 | Residual (underreaction) drift | stocks, best horizon | post-lock exploratory |  |  | % per trade | 1.60 |  |  |
+| 32 | Residual (underreaction) drift | industries, best horizon | post-lock exploratory |  |  | % per trade | -1.90 |  |  |
+| 33 | Industry signal windows | main trade, best of 8/16/EWMA | post-lock exploratory |  |  | % per trade | 1.70 |  |  |
+| 34 | Payrolls | drift days 1-20, industries | post-lock exploratory |  |  | % per trade | 0.80 |  |  |
+| 35 | Payrolls | open to close, industries | post-lock exploratory |  |  | % per trade | 0.30 |  |  |
+| 36 | Payrolls | open to close, best window (8 meetings) | post-lock exploratory |  |  | % per trade | 2.50 |  |  |
+| 37 | Beta-neutral EWMA stock D | decile 10-1, next month | post-lock exploratory | 154 | 0.19 | % per month | 0.43 | -0.18 | 1.24 |
+| 38 | Beta-neutral EWMA stock D | decile 10-1, every month | post-lock exploratory | 232 | 0.16 | % per month | 0.43 | 0.59 | 1.04 |
+| 39 | Fama-MacBeth | Chen D (EWMA fit) slope | post-lock exploratory | 232 | 0.08 | % per month | 0.60 |  | 0.37 |
+| 40 | Fama-MacBeth | Chen D (EWMA of trimmed D) slope, + size | post-lock exploratory | 235 | -0.26 | % per month | -1.97 |  | 0.37 |
+
 ## What we would say in the paper
 
 Duration estimated from FOMC announcements is a real pricing fact at the industry level, and

@@ -375,6 +375,18 @@ def ledger() -> pd.DataFrame:
     return df
 
 
+def ledger_md(L: pd.DataFrame) -> str:
+    def n(x):
+        return "" if pd.isna(x) else f"{int(x)}"
+    lines = ["| # | family | trade | status | n | mean | unit | t | alpha t | MDE |",
+             "|---|---|---|---|---|---|---|---|---|---|"]
+    for i, r in L.iterrows():
+        lines.append(f"| {i + 1} | {r['family']} | {r['test']} | {r['status']} | {n(r['n'])} | "
+                     f"{f2(r['mean'])} | {r['unit']} | {f2(r['t'])} | {f2(r['alpha t'])} | "
+                     f"{f2(r['MDE'])} |")
+    return "\n".join(lines)
+
+
 def max_abs_t_null(n: int, draws: int = 20000, seed: int = 0) -> tuple[float, float]:
     z = np.abs(np.random.default_rng(seed).standard_normal((draws, n))).max(axis=1)
     return float(np.median(z)), float(np.quantile(z, 0.95))
@@ -517,7 +529,7 @@ def main() -> None:
         "trades": len(g), "status": g["status"].iloc[0],
         "best |t|": g["max |t|"].max(), "median |t|": g["t"].abs().median(),
         "median MDE": g["MDE"].median(), "unit": g["unit"].iloc[0]}))
-    out += [md(show.reset_index()), ""]
+    out += [md(show.reset_index()), "", "### Every trade", "", ledger_md(L), ""]
     OUT.write_text("\n".join(out) + "\n")
     print("\n".join(out))
     print(f"Wrote {OUT} and {LEDGER}")
