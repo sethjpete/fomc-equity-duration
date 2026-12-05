@@ -89,6 +89,25 @@ Tick boxes as work lands; open a GitHub issue per bullet when someone picks it u
   correlate only 0.36 with his (calibrated dER_M). We read this as a **low signal-to-noise
   ratio in stock-level announcement durations**: one 40-minute return per stock per
   announcement is mostly noise. That drives the design choice below.
+- **Research note, 2026-12-04 (does not change any main result; `make vardenom`,
+  `scripts/16_var_denominator.py`, `results/tables/var_denominator.md`):** the 0.36 is not
+  return noise. Backing out his dER_M per announcement from his posted D and plugging it
+  into our pipeline gives stock-level corr(log D) 0.89 and 87% of his stock-events, so our
+  returns, betas, dRf and trim already reproduce his. The whole gap is the event-level
+  dER_M. His estimates satisfy D = 9.75 r / [beta X + (1 - beta) dRf] (no minus sign, X
+  rising with the market). No daily VAR variant (144 specs; any daily-dz VAR bounded by R2
+  0.49), no intraday market window (minute SPY, best corr 0.83 at [s-30, s+60]), no VAR
+  applied to the intraday shock, and not the Chabi-Yo-Loudis series (V.B) reproduces X.
+  The 0.514 calibration stays the replication. The only route left is asking Chen for code
+  or his dER_M series.
+- **Exploratory, 2026-12-05 (not part of the locked results; `make explore`,
+  `scripts/18_explore_portfolios.py`, `results/tables/explore_portfolios.md`):** a single
+  meeting's stock D is ~90% noise (rank persistence 0.09; Chen's own posted D 0.07, so not the
+  dER_M term). On FF49 industries, sorted on real-time D (`--signal` expanding, roll8,
+  roll16, ewm8), monthly holding, post-FOMC drift, residual drift and payroll drift are null;
+  payroll-day hi-lo falls with the 2-year yield (t about -3) but that move is already in the
+  opening price. Everything tried and what not to retry:
+  https://claude.ai/artifact/Wcaa5HiK8KvhSMWSUHe8pS
 
 ## Design decisions after M2 (2026-11-20 and 2026-11-24, Seth)
 - **Estimate on portfolios, not stocks.** From M3 on, durations are estimated for

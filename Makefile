@@ -1,6 +1,6 @@
 PY ?= python
 
-.PHONY: install data data-free data-wrds report replicate data-taq intraday portfolios horizons charmodel headline variants chenports durtrade calcheck test lint
+.PHONY: install data data-free data-wrds report replicate data-taq intraday portfolios horizons charmodel headline variants chenports durtrade calcheck vardenom explore test lint
 
 install:            ## editable install (includes wrds) + dev tools
 	$(PY) -m pip install -e ".[dev]"
@@ -48,6 +48,12 @@ durtrade:           ## M5 main trade: industries sorted on real-time Chen durati
 
 calcheck:           ## Validity: leave-one-out dER_M calibration and k sensitivity of the Chen sort
 	$(PY) scripts/15_calibration_check.py
+
+vardenom:           ## Research (not a main result): can Chen's VAR dER_M be reproduced? (--pull first for minute ETF data)
+	$(PY) scripts/16_var_denominator.py
+
+explore:            ## Exploratory (not part of the locked results): duration persistence and four cheap industry trades
+	$(PY) scripts/18_explore_portfolios.py
 
 test:
 	$(PY) -m pytest -q
