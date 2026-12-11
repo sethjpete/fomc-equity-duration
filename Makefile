@@ -1,6 +1,6 @@
 PY ?= python
 
-.PHONY: install data data-free data-wrds report replicate data-taq intraday portfolios horizons charmodel headline variants chenports durtrade calcheck vardenom explore noise test lint
+.PHONY: install data data-free data-wrds report replicate data-taq intraday portfolios horizons charmodel headline variants chenports durtrade calcheck vardenom explore noise beta test lint
 
 install:            ## editable install (includes wrds) + dev tools
 	$(PY) -m pip install -e ".[dev]"
@@ -57,6 +57,9 @@ explore:            ## Exploratory (not part of the locked results): duration pe
 
 noise:              ## M8 closing module: estimate noise, regression vs Chen, null ledger
 	$(PY) scripts/20_noise_and_nulls.py
+
+beta:               ## Extension (post-presentation): market-beta loading of Chen D vs regression D, decomposition
+	$(PY) scripts/21_beta_loading.py
 
 test:
 	$(PY) -m pytest -q

@@ -1,0 +1,10 @@
+,same meetings,different halves (mean),5th pct over splits,95th pct over splits
+Chen D vs Regression D (plain),-0.2879,-0.2572,-0.3037,-0.2097
+"Chen D vs Regression D, market-controlled",0.4546,0.3110,0.2160,0.4098
+"Regression D (plain) vs Regression D, market-controlled",0.3831,0.0869,-0.0697,0.2158
+Chen D vs Chen D,,0.7406,0.5967,0.8440
+Regression D (plain) vs Regression D (plain),,0.7740,0.6557,0.8582
+"Regression D, market-controlled vs Regression D, market-controlled",,0.0603,-0.1710,0.3213
+Chen D vs beta,-0.5572,-0.5188,-0.5415,-0.4879
+Regression D (plain) vs beta,0.8278,0.7722,0.7304,0.7973
+"Regression D, market-controlled vs beta",-0.0071,-0.0357,-0.1381,0.0343

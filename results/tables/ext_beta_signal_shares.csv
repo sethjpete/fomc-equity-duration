@@ -1,0 +1,4 @@
+,split-half corr,industry,size,beta,all three
+Chen D,0.5337,0.3995,0.0215,0.4533,0.6492
+Regression D (plain),0.2434,0.2349,0.0088,0.6283,0.4429
+"Regression D, market-controlled",0.1050,0.1125,0.0889,0.1271,0.1966

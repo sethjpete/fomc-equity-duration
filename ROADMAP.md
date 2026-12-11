@@ -324,3 +324,20 @@ we tried in one table. No new measures and no new trades. `make noise`,
       fail on noise; industry estimates are also ~3% signal per meeting but
       usable when averaged (~0.4 at 24 meetings, ~0.8 at 162); still no return effect above
       the MDE.
+
+## Extension: market-beta loading (post-presentation, Seth 2026-12-11)
+Professor's request after the class presentation. Locked results unchanged. `make beta`,
+`scripts/21_beta_loading.py`, `results/tables/ext_beta_loading.md`, write-up
+`docs/ext_beta_loading.md`, figures `results/figures/ext_beta_*.png`.
+- [x] Chen D loads against beta: beta deciles 59 -> 35 years; FF49 ex Gold corr -0.56
+      (CI -0.69, -0.32); stocks -0.52.
+- [x] Plain regression D loads long beta: deciles 3.8 -> 8.1; industries +0.83. Identity
+      b = D_ctrl + g b_M; beta channel = 88% of cross-industry variance of b.
+- [x] Market-controlled regression (r_M as control): corr with beta -0.01; corr with Chen flips
+      -0.29 -> +0.45 (CI 0.03-0.58; +0.31 across meeting halves). But ex Gold its own
+      reliability is ~0.1: little stable rate exposure beyond beta except Gold.
+- [x] Stock-level Shapley decomposition (industry / size / beta): Chen 22/4/24 of 63% signal;
+      plain regression 12/0/13 of 38%; controlled 7/1/2 of 18%. Size ~orthogonal throughout.
+- [x] Why: realized betas are flatter than prior-year betas (FOMC window slope 0.64, ordinary
+      days 0.75 = ~57% of the gap), so Chen's ratio favors low-beta stocks. Blume-shrunk beta
+      in his denominator removes the loading (industries -0.56 -> +0.06).
