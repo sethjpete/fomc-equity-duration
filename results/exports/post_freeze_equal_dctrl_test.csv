@@ -1,0 +1,3 @@
+test,method,stat_sum_t2,industries,meetings,null_mean,null_95pct,p_perm,draws
+"equal market-controlled duration (dctrl), 39 industries ex Gold",Freedman-Lane permutation of restricted-model residuals,56.6151,39,153,44.2921,68.4303,0.159768,5000
+"equal plain regression duration (b), same 39 industries and meetings",permutation of the surprise across meetings (M3 design),204.178,39,153,43.4324,72.8451,0.00019996,5000
