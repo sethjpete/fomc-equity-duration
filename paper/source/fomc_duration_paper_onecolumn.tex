@@ -1,0 +1,61 @@
+% Effective Equity Duration and Post-FOMC Drift: single-column version
+% Build: pdflatex, bibtex, pdflatex, pdflatex. Overleaf: pdfLaTeX compiler.
+% The text is in abstract.tex, sections.tex and appendix.tex, shared with fomc_duration_paper_twocolumn.tex.
+\documentclass[11pt]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{setspace}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs,array}
+\usepackage{graphicx}
+\usepackage[font=small,labelfont=bf,labelsep=period]{caption}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{xcolor}
+\definecolor{linkblue}{RGB}{0,0,120}
+\usepackage[colorlinks=true,allcolors=linkblue]{hyperref}
+
+\setstretch{1.08}
+\graphicspath{{figures/}}
+\newcommand{\Dnet}{D^{\mathrm{net}}}
+\newcommand{\DC}{D^{C}}
+\newcommand{\tradecolsep}{6pt}
+\newcommand{\tabsize}{\small}
+\newcommand{\widefigwidth}{\textwidth}
+\newcommand{\twopanelwidth}{0.9\textwidth}
+\newcommand{\colfigwidth}{0.6\textwidth}
+\newcommand{\tabnotes}[1]{\par\vspace{0.5em}\noindent\begin{minipage}{\linewidth}\footnotesize\setstretch{1.0}\textit{Notes:} #1\end{minipage}}
+\newcommand{\appendixfloatnumbering}{%
+  \renewcommand{\thetable}{A\arabic{table}}\renewcommand{\thefigure}{A\arabic{figure}}%
+  \setcounter{table}{0}\setcounter{figure}{0}}
+
+\title{\textbf{Effective Equity Duration and Post-FOMC Drift:\\ A Replication and Extension of Chen (2022)}}
+\author{Seth Peterson \and Kenzo Ota von Steun \and Grigorios Chatziandreou\thanks{All authors are at the Bendheim Center for Finance, Princeton University.}}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent \input{abstract}
+
+\medskip
+\noindent \textit{Keywords:} equity duration, monetary policy surprises, FOMC announcements, market beta, replication
+
+\noindent \textit{JEL classification:} E52, G12, G14
+\end{abstract}
+
+\input{sections}
+
+\bibliographystyle{unsrtnat}
+\bibliography{references}
+
+\clearpage
+\appendix
+\appendixfloatnumbering
+\input{appendix}
+
+\end{document}
