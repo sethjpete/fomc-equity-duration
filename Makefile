@@ -1,6 +1,6 @@
 PY ?= python
 
-.PHONY: install data data-free data-wrds report replicate data-taq intraday portfolios horizons charmodel headline variants chenports durtrade calcheck vardenom explore noise beta test lint
+.PHONY: install data data-free data-wrds report replicate data-taq intraday portfolios horizons charmodel headline variants chenports durtrade calcheck vardenom explore noise beta export test lint
 
 install:            ## editable install (includes wrds) + dev tools
 	$(PY) -m pip install -e ".[dev]"
@@ -60,6 +60,9 @@ noise:              ## M8 closing module: estimate noise, regression vs Chen, nu
 
 beta:               ## Extension (post-presentation): market-beta loading of Chen D vs regression D, decomposition
 	$(PY) scripts/21_beta_loading.py
+
+export:             ## Post-freeze data exports for the final paper -> results/exports/ (+ checks.csv)
+	$(PY) scripts/22_export_paper_data.py
 
 test:
 	$(PY) -m pytest -q
