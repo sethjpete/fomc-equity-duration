@@ -3,15 +3,14 @@
 "Effective Equity Duration and Post-FOMC Drift: A Replication and Extension of Chen (2022)",
 Seth Peterson, Kenzo Ota von Steun and Grigorios Chatziandreou, December 2026.
 
-- `fomc_duration_paper_twocolumn.pdf`: two-column layout (REVTeX 4.2), 14 pages.
-- `fomc_duration_paper_onecolumn.pdf`: single-column layout, 23 pages. Same text.
+- `fomc_duration_paper_twocolumn.pdf`: the paper, two-column layout (REVTeX 4.2), 15 pages.
 - `Effective_Equity_Duration_and_Post-FOMC_Drift.pdf`: the earlier document that was already in this folder. Not changed.
 
 ## Source (`source/`)
 
-- `abstract.tex`, `sections.tex`, `appendix.tex`, `references.bib`: the text, shared by both layouts.
-- `fomc_duration_paper_twocolumn.tex`, `fomc_duration_paper_onecolumn.tex`: the two wrappers.
-  Build either one with `pdflatex`, `bibtex`, `pdflatex`, `pdflatex` from inside `source/`.
+- `abstract.tex`, `sections.tex`, `appendix.tex`, `references.bib`: the text.
+- `fomc_duration_paper_twocolumn.tex`: the main file.
+  Build it with `pdflatex`, `bibtex`, `pdflatex`, `pdflatex` from inside `source/`.
 - `figures/`: the eight figures, drawn by `make_figures.py` from `results/tables` and `results/exports`.
 - `data/strategy_list.csv`: the list of 40 strategies as printed in the appendix (see below).
 - `scripts/fill_tables.py`: writes `data/strategy_list.csv` and regenerates the rows of the trade table,

@@ -6,7 +6,7 @@
 
 \emph{Betas and characteristics.} Pre-ranking betas are estimated from daily returns over the 252 trading days before the announcement, with at least 126 observations. Stocks are sorted into 100 portfolios on this beta, and each stock is assigned the beta of its portfolio. Book equity is stockholders' equity plus deferred taxes minus preferred stock, operating profitability is revenue minus cost of goods sold, selling, general and administrative expenses and interest expense, divided by book equity, and leverage is total debt over total assets. Accounting data are used from six months after the fiscal year end.
 
-\emph{Rate surprise.} Chen's federal funds futures surprise is available only for his 47 announcements. For the extension we use the surprise in the nearest Eurodollar futures contract. On Chen's announcements the two surprises have a correlation of 0.79, and industry durations computed with the two have a correlation of 0.52.
+\emph{Rate surprise.} Chen's federal funds futures surprise is available only for the 47 announcements of the original sample. For the extension we use the surprise in the nearest Eurodollar futures contract. On Chen's announcements the two surprises have a correlation of 0.79, and industry durations computed with the two have a correlation of 0.52.
 
 \emph{Industries.} Five of the 49 industries contain only financial firms or utilities and drop out when Chen's estimator is applied. Of the remaining 44, 43 have a Chen duration based on at least five stocks at some announcement. Table~\ref{tab:rep} covers the 42 with such an estimate among the 25 replication announcements, and Section~\ref{sec:beta} the 40 with estimates at 24 or more announcements.
 
@@ -85,6 +85,8 @@ Drift & 8.2 & 20.6 & $-2.9$ & 5.2 \\
 
 Table~\ref{tab:bind} lists the estimates for the 40 industries of Section~\ref{sec:beta}. Including gold mining, the correlation with beta is $-0.54$ for Chen's duration, $+0.35$ for the regression duration and $-0.13$ for the duration net of the market, and the reliability of the duration net of the market is 0.79, which is almost entirely due to gold mining.
 
+Equation~\eqref{eq:approx} drops the rate term $(1-\beta_{i,t})\,\Delta r^f_t$ from the denominator of Chen's estimator. Industry durations computed with and without this term have a correlation of 0.97 across the 39 industries, with means of 40.7 and 40.0 years. The term matters most at the extremes of the beta distribution, where $1-\beta_{i,t}$ is far from zero. Measured by its share in the sum of the absolute values of the two terms of the denominator, it accounts for 6\% at the median announcement for the lowest beta decile and for 3\% for the highest.
+
 The joint test of Section~\ref{sec:beta} uses the 153 announcements at which all 39 industries have a return. Each industry return is expressed as a deviation from the cross-industry mean and regressed on the surprise and the market return. The test statistic is the sum over industries of the squared $t$-statistics of the surprise, and its distribution under the null hypothesis of equal durations is obtained from 5,000 permutations of the residuals of the restricted model \citep{freedman1983}. The statistic is 56.6, compared with a mean of 44.3 and a 95th percentile of 68.4 under the null ($p = 0.16$). Without the market return, and permuting the surprise across announcements, the statistic is 204.2 ($p < 0.001$).
 
 \begin{table*}[t]
@@ -144,7 +146,7 @@ Net of the market & 7 & 1 & 2 & 10 & 18 \\
 
 \section{The Duration Premium in Decile Portfolios}\label{app:deciles}
 
-Table~\ref{tab:deciles} applies the portfolio design of \citet{chen2022} to our sample. Chen reports a return difference of $-1.04\%$ per month between the highest and the lowest duration decile for 1995 to 2016, with returns that peak in the fourth decile. In our sample the difference is $-0.39\%$ per month and is insignificant under all factor models. On 24 announcements that both samples contain, our estimates give a difference of $-1.10\%$ ($t = -2.1$) and his give $-0.63\%$ ($t = -1.0$), so the weaker premium after 2003 is not a consequence of our implementation.
+Table~\ref{tab:deciles} applies the portfolio design of \citet{chen2022} to our sample. Chen reports a return difference of $-1.04\%$ per month between the highest and the lowest duration decile for 1995 to 2016, with returns that peak in the fourth decile. In our sample the difference is $-0.39\%$ per month and is insignificant under all factor models. On 24 announcements that both samples contain, our estimates give a difference of $-1.10\%$ ($t = -2.1$) and the published estimates give $-0.63\%$ ($t = -1.0$), so the weaker premium after 2003 is not a consequence of our implementation.
 
 \begin{table*}[t]
 \centering
