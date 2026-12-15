@@ -1,0 +1,236 @@
+\section{Data and Variable Construction}\label{app:data}
+
+\emph{Announcement-window returns.} For each announcement with release time $\tau$, we take the last valid quote midpoint of a stock at or before $\tau - 30$ minutes and at or before $\tau + 10$ minutes, looking back at most 15 minutes and discarding quotes with a relative spread above 10\%. Returns above 50\% in absolute value are discarded. For the replication we follow Chen and use averages of the midpoint over the 30 minutes before and the 10 minutes after the announcement. We also considered daily returns from 1994 onward. On the announcements for which both are available, the market duration from daily returns has a standard error of 3.1 years, compared with 0.85 years for the 40-minute window.
+
+\emph{Daily data.} Delisting returns are included in the return of the last trading day. Missing delisting returns for performance-related delistings are set to $-30\%$ for NYSE and AMEX stocks and to $-55\%$ for Nasdaq stocks \citep{shumway1997,shumway1999}. Cumulative returns to horizon $h$ combine the return from the pre-announcement midpoint to the close of the announcement day with subsequent daily returns.
+
+\emph{Betas and characteristics.} Pre-ranking betas are estimated from daily returns over the 252 trading days before the announcement, with at least 126 observations. Stocks are sorted into 100 portfolios on this beta, and each stock is assigned the beta of its portfolio. Book equity is stockholders' equity plus deferred taxes minus preferred stock, operating profitability is revenue minus cost of goods sold, selling, general and administrative expenses and interest expense, divided by book equity, and leverage is total debt over total assets. Accounting data are used from six months after the fiscal year end.
+
+\emph{Rate surprise.} Chen's federal funds futures surprise is available only for the 47 announcements of the original sample. For the extension we use the surprise in the nearest Eurodollar futures contract. On Chen's announcements the two surprises have a correlation of 0.79, and industry durations computed with the two have a correlation of 0.52.
+
+\emph{Industries.} Five of the 49 industries contain only financial firms or utilities and drop out when Chen's estimator is applied. Of the remaining 44, 43 have a Chen duration based on at least five stocks at some announcement. Table~\ref{tab:rep} covers the 42 with such an estimate among the 25 replication announcements, and Section~\ref{sec:beta} the 40 with estimates at 24 or more announcements.
+
+\emph{Bootstrap.} All bootstrap procedures resample announcements with replacement. Standard errors of portfolio measures use 300 draws, and percentile intervals use 1,000 draws for correlations and 999 for the drift. Split-sample statistics are averages over 200 random divisions of the announcements into halves.
+
+\section{The Change in the Expected Market Return}\label{app:erm}
+
+Matching Chen's published estimates requires that $\Delta r^f_t$ and $\Delta ER^M_t$ enter equation~\eqref{eq:chen} as decreases, that is, with the opposite sign of the printed formula. Table~\ref{tab:erm} summarizes our attempts to reconstruct $\Delta ER^M_t$. The calibration affects levels and has little effect on rankings. Within an announcement, halving or doubling $\Delta ER^M_t$ leaves the ranking of stocks almost unchanged, with average rank correlations of 0.97 and 0.99. With $k = 0.40$ or $k = 0.60$, the real-time ranking of industries has an average rank correlation of 0.96 to 0.97 with the baseline.
+
+\begin{table*}[t]
+\centering
+\caption{Reconstruction of the change in the expected market return.}
+\label{tab:erm}
+\tabsize
+\begin{tabular}{p{0.44\linewidth}p{0.48\linewidth}}
+\toprule
+Approach & Result \\
+\midrule
+Values implied by Chen's estimates & Stock-level correlation 0.89; 87\% of observations recovered \\
+Calibration $\Delta ER^M_t = 0.514\, r^M_t$ (used in the paper) & Stock-level correlation 0.36; 77\% of observations recovered \\
+Daily VAR, 144 specifications & Highest correlation with implied values 0.36 \\
+Intraday market returns over alternative windows & Highest correlation 0.83 (30 minutes before to 60 minutes after); ratio to implied values between 0.1 and 2 \\
+Daily VAR applied to the intraday shock & No improvement \\
+Option-implied expected market return \citep{chabiyo2020} & No information beyond the market return \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\section{Robustness}\label{app:rob}
+
+Table~\ref{tab:rob} reports the main estimates for subsamples and Table~\ref{tab:dh} horizon durations for the market and three long-short portfolios. The market duration in the announcement window is stable. The 20-day duration varies considerably and is imprecisely estimated in every subsample, and the alpha of the duration-sorted strategy is insignificant throughout. At the zero lower bound (December 2008 to December 2015 and March 2020 to March 2022, 72 announcements) the mean absolute surprise is 2.1 basis points, compared with 4.3 otherwise. The market duration in the window is 5.6 years (standard error 2.2) at the lower bound and 5.1 (0.9) otherwise, and the drift is 0.9 and 10.2 years. The two-year Treasury yield also continues to adjust, from a response of 0.72 per unit of surprise on the announcement day to about 1.0 after 20 days.
+
+\begin{table*}[t]
+\centering
+\caption{Subsample results.}
+\label{tab:rob}
+\tabsize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lccccc}
+\toprule
+& All & Excl. top 5 & Excl. crises & 2003--2007 & 2008--2023 \\
+\midrule
+Announcements & 162 & 157 & 139 & 35 & 127 \\
+Market duration, 40 minutes & 5.2 (0.8) & 5.9 (1.0) & 5.7 (0.7) & 5.7 (1.0) & 4.9 (1.1) \\
+Market duration, 20 days & 13.3 (7.9) & 21.6 (9.5) & 18.2 (5.3) & 22.5 (7.5) & 9.2 (10.3) \\
+Alpha, Chen sort & $-0.02$ ($-0.05$) & $-0.04$ ($-0.13$) & $-0.03$ ($-0.10$) & 1.24 (0.83) & 0.08 (0.23) \\
+Alpha, regression sort & 0.13 (0.39) & 0.21 (0.63) & 0.32 (1.08) & 1.20 (1.01) & 0.08 (0.23) \\
+\bottomrule
+\end{tabular}
+\tabnotes{Durations in years with standard errors in parentheses. ``Excl. top 5'' drops the five largest surprises and ``Excl. crises'' the years 2008, 2009 and 2020. Alphas of the strategies sorted on Chen's duration and on the regression duration are in percent per trade for 20-day holding periods, with $t$-statistics in parentheses. The strategies start in 2006 and include only 10 or 11 trades in the 2003--2007 subsample.}
+\end{table*}
+
+\begin{table*}[t]
+\centering
+\caption{Horizon durations.}
+\label{tab:dh}
+\tabsize
+\begin{tabular}{lcccc}
+\toprule
+& Market & Book-to-market & Chen sort & Regression sort \\
+\midrule
+40 minutes & 5.2 (0.8) & 0.4 (0.7) & $-0.4$ (0.4) & 2.9 (0.6) \\
+Close of announcement day & 6.2 (2.2) & 4.4 (1.7) & $-1.9$ (1.1) & 4.6 (1.3) \\
+Day 1 & 11.2 (2.8) & 7.9 (3.1) & $-6.7$ (1.8) & 10.1 (2.6) \\
+Day 5 & 3.6 (3.9) & 5.9 (4.7) & $-0.9$ (3.1) & 0.3 (5.3) \\
+Day 20 & 13.3 (7.9) & 21.0 (13.4) & $-3.3$ (5.9) & 8.1 (7.4) \\
+\addlinespace
+Drift & 8.2 & 20.6 & $-2.9$ & 5.2 \\
+95\% interval & $[-4.6, 24.1]$ & $[-4.8, 51.2]$ & $[-15.3, 7.3]$ & $[-7.3, 21.8]$ \\
+\bottomrule
+\end{tabular}
+\tabnotes{Horizon durations in years with standard errors in parentheses, and the drift with its bootstrap 95\% confidence interval. Book-to-market is the spread between the highest and the lowest decile. The last two columns are the high-minus-low industry portfolios of Section~\ref{sec:drift}, sorted on Chen's duration and on the regression duration, which start in 2006. The book-to-market spread was selected after observing its response at longer horizons. As a strategy with 20-day holding periods it earns 0.64\% per trade ($t = 0.93$), with an alpha of 0.48\% ($t = 0.61$).}
+\end{table*}
+
+\section{Additional Results on Market Beta}\label{app:beta}
+
+Table~\ref{tab:bind} lists the estimates for the 40 industries of Section~\ref{sec:beta}. Including gold mining, the correlation with beta is $-0.54$ for Chen's duration, $+0.35$ for the regression duration and $-0.13$ for the duration net of the market, and the reliability of the duration net of the market is 0.79, which is almost entirely due to gold mining.
+
+Equation~\eqref{eq:approx} drops the rate term $(1-\beta_{i,t})\,\Delta r^f_t$ from the denominator of Chen's estimator. Industry durations computed with and without this term have a correlation of 0.97 across the 39 industries, with means of 40.7 and 40.0 years. The term matters most at the extremes of the beta distribution, where $1-\beta_{i,t}$ is far from zero. Measured by its share in the sum of the absolute values of the two terms of the denominator, it accounts for 6\% at the median announcement for the lowest beta decile and for 3\% for the highest.
+
+The joint test of Section~\ref{sec:beta} uses the 153 announcements at which all 39 industries have a return. Each industry return is expressed as a deviation from the cross-industry mean and regressed on the surprise and the market return. The test statistic is the sum over industries of the squared $t$-statistics of the surprise, and its distribution under the null hypothesis of equal durations is obtained from 5,000 permutations of the residuals of the restricted model \citep{freedman1983}. The statistic is 56.6, compared with a mean of 44.3 and a 95th percentile of 68.4 under the null ($p = 0.16$). Without the market return, and permuting the surprise across announcements, the statistic is 204.2 ($p < 0.001$).
+
+\begin{table*}[t]
+\centering
+\caption{Duration measures by industry.}
+\label{tab:bind}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrrrrr@{\hskip 16pt}lrrrrr}
+\toprule
+Industry & $\beta$ & $g$ & $\DC$ & $D$ & $\Dnet$ & Industry & $\beta$ & $g$ & $\DC$ & $D$ & $\Dnet$ \\
+\midrule
+Gold & 0.81 & 1.50 & 63.3 & 14.6 & 6.82 (1.87) & Coal & 1.48 & 1.25 & 34.3 & 6.5 & 0.03 (1.02) \\
+Household & 0.66 & 0.71 & 52.4 & 4.7 & 0.97 (0.45) & Containers & 1.02 & 0.94 & 33.2 & 4.9 & 0.00 (0.65) \\
+Construction & 1.37 & 1.49 & 42.2 & 8.7 & 0.94 (0.87) & Business serv. & 1.07 & 0.97 & 39.5 & 5.0 & $-$0.01 (0.30) \\
+Soft drinks & 0.54 & 0.63 & 50.6 & 4.1 & 0.82 (0.46) & Wholesale & 0.95 & 0.91 & 44.2 & 4.7 & $-$0.04 (0.24) \\
+Other & 1.18 & 1.04 & 46.2 & 6.1 & 0.77 (1.05) & Transport & 1.08 & 1.04 & 40.5 & 5.2 & $-$0.17 (0.54) \\
+Chemicals & 1.13 & 1.04 & 40.8 & 6.2 & 0.75 (0.43) & Computers & 1.07 & 1.06 & 38.0 & 5.4 & $-$0.17 (0.37) \\
+Steel & 1.43 & 1.24 & 39.1 & 7.1 & 0.72 (0.44) & Recreation & 1.01 & 0.98 & 33.3 & 4.9 & $-$0.21 (0.37) \\
+Food & 0.62 & 0.63 & 55.9 & 3.8 & 0.56 (0.44) & Entertainment & 1.16 & 1.02 & 37.1 & 5.0 & $-$0.35 (0.57) \\
+Lab eq. & 1.13 & 0.89 & 38.0 & 5.2 & 0.55 (0.47) & Machinery & 1.22 & 1.11 & 36.7 & 5.4 & $-$0.40 (0.37) \\
+Building mat. & 1.18 & 1.10 & 39.8 & 6.2 & 0.51 (0.38) & Apparel & 1.02 & 1.06 & 34.6 & 5.1 & $-$0.44 (0.60) \\
+Mining & 1.38 & 1.42 & 35.9 & 7.6 & 0.26 (0.89) & Oil and gas & 1.10 & 1.18 & 41.4 & 5.7 & $-$0.44 (0.58) \\
+Beer & 0.70 & 0.74 & 36.1 & 4.1 & 0.25 (0.82) & Paper & 0.99 & 1.02 & 41.2 & 4.8 & $-$0.48 (0.54) \\
+Healthcare & 0.84 & 0.77 & 50.3 & 4.2 & 0.20 (0.56) & Restaurants & 0.92 & 0.89 & 41.8 & 4.1 & $-$0.54 (0.29) \\
+Software & 1.12 & 1.00 & 36.9 & 5.4 & 0.18 (0.35) & Tobacco & 0.61 & 0.88 & 45.5 & 4.0 & $-$0.55 (0.67) \\
+Pharma & 0.77 & 0.75 & 51.3 & 4.0 & 0.15 (0.31) & Rubber & 1.11 & 1.11 & 34.7 & 5.2 & $-$0.57 (0.43) \\
+Electronic eq. & 1.26 & 1.11 & 36.9 & 5.9 & 0.12 (0.35) & Defense & 0.72 & 0.88 & 31.9 & 3.9 & $-$0.62 (0.51) \\
+Medical eq. & 0.85 & 0.81 & 45.8 & 4.3 & 0.12 (0.31) & Personal serv. & 1.05 & 0.98 & 45.4 & 4.4 & $-$0.66 (0.54) \\
+Retail & 0.86 & 0.98 & 45.6 & 5.2 & 0.10 (0.37) & Autos & 1.28 & 1.28 & 36.2 & 5.6 & $-$1.06 (0.50) \\
+Electrical eq. & 1.14 & 1.13 & 39.5 & 5.9 & 0.07 (0.47) & Aerospace & 1.04 & 1.10 & 34.5 & 4.5 & $-$1.20 (0.52) \\
+Telecom & 0.82 & 0.90 & 44.8 & 4.7 & 0.04 (0.58) & Publishing & 0.98 & 1.07 & 37.1 & 4.2 & $-$1.28 (0.56) \\
+\bottomrule
+\end{tabular}
+\tabnotes{Industries are sorted on the duration net of the market. $\beta$ is the prior-year beta, $g$ the coefficient on the market return in equation~\eqref{eq:ctrl}, $\DC$ Chen's duration, $D$ the regression duration and $\Dnet$ the duration net of the market, with bootstrap standard errors in parentheses. Durations are in years. The market duration in this sample is 5.19 years, so that $D = \Dnet + 5.19\,g$ up to rounding.}
+\end{table*}
+
+Table~\ref{tab:shapley} reports a variance decomposition at the stock level. For each of the 1,412 stocks with at least 60 announcements, we regress the full-sample estimate of each measure on indicator variables for industry, size decile and beta decile and attribute the adjusted $R^2$ to the three groups by Shapley values. The reliability is the share of the cross-sectional variance that is stable across random halves of the announcements and therefore an upper bound on what any set of variables can explain.
+
+\begin{table*}[t]
+\centering
+\caption{Variance decomposition at the stock level.}
+\label{tab:shapley}
+\tabsize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lccccc}
+\toprule
+& Industry & Size & Beta & Total & Reliability \\
+\midrule
+Chen & 22 & 4 & 24 & 50 & 63 \\
+Regression & 12 & 0 & 13 & 25 & 38 \\
+Net of the market & 7 & 1 & 2 & 10 & 18 \\
+\bottomrule
+\end{tabular}
+\tabnotes{Share of the cross-sectional variance of each duration measure explained by industry, size-decile and beta-decile indicators, in percent, and the split-sample reliability in percent. 1,412 stocks.}
+\end{table*}
+
+\section{The Duration Premium in Decile Portfolios}\label{app:deciles}
+
+Table~\ref{tab:deciles} applies the portfolio design of \citet{chen2022} to our sample. Chen reports a return difference of $-1.04\%$ per month between the highest and the lowest duration decile for 1995 to 2016, with returns that peak in the fourth decile. In our sample the difference is $-0.39\%$ per month and is insignificant under all factor models. On 24 announcements that both samples contain, our estimates give a difference of $-1.10\%$ ($t = -2.1$) and the published estimates give $-0.63\%$ ($t = -1.0$), so the weaker premium after 2003 is not a consequence of our implementation.
+
+\begin{table*}[t]
+\centering
+\caption{Returns of duration-sorted decile portfolios.}
+\label{tab:deciles}
+\tabsize
+\begin{tabular}{lrrrrrrrrr}
+\toprule
+Decile & Duration & \multicolumn{2}{c}{Excess return} & \multicolumn{2}{c}{CAPM alpha} & \multicolumn{2}{c}{Three-factor alpha} & \multicolumn{2}{c}{Six-factor alpha} \\
+\midrule
+1 & 5.9 & 0.82 & (2.15) & 0.09 & (0.59) & 0.10 & (0.71) & 0.18 & (1.18) \\
+2 & 12.9 & 0.85 & (2.12) & $-$0.01 & ($-$0.06) & $-$0.02 & ($-$0.15) & 0.05 & (0.37) \\
+3 & 19.5 & 1.04 & (2.41) & 0.22 & (1.77) & 0.27 & (2.12) & 0.20 & (1.37) \\
+4 & 26.3 & 0.78 & (1.90) & $-$0.06 & ($-$0.34) & $-$0.02 & ($-$0.13) & $-$0.14 & ($-$0.91) \\
+5 & 33.5 & 1.22 & (2.81) & 0.39 & (2.53) & 0.41 & (2.95) & 0.25 & (2.14) \\
+6 & 41.6 & 0.67 & (1.41) & $-$0.20 & ($-$1.48) & $-$0.24 & ($-$1.75) & $-$0.22 & ($-$1.65) \\
+7 & 50.7 & 0.53 & (1.30) & $-$0.27 & ($-$1.90) & $-$0.24 & ($-$1.69) & $-$0.24 & ($-$1.80) \\
+8 & 62.5 & 0.82 & (1.98) & 0.05 & (0.32) & 0.04 & (0.26) & $-$0.03 & ($-$0.18) \\
+9 & 80.1 & 0.83 & (1.93) & 0.12 & (0.65) & 0.12 & (0.68) & 0.03 & (0.14) \\
+10 & 122.7 & 0.43 & (1.02) & $-$0.23 & ($-$1.17) & $-$0.19 & ($-$0.92) & $-$0.31 & ($-$1.51) \\
+\addlinespace
+10 minus 1 & 116.8 & $-$0.39 & ($-$1.57) & $-$0.32 & ($-$1.14) & $-$0.29 & ($-$1.04) & $-$0.49 & ($-$1.70) \\
+\bottomrule
+\end{tabular}
+\tabnotes{At each of the 162 announcements, the stocks retained by Chen's estimator are sorted into deciles on their duration. The table reports the average duration in years and the value-weighted return over the following calendar month in excess of the Treasury bill rate, in percent per month. The six-factor model contains the five factors of \citet{fama2015} and momentum. $t$-statistics in parentheses are based on \citet{newey1987} standard errors with six lags.}
+\end{table*}
+
+\section{Trading Strategies}\label{app:strategies}
+Table~\ref{tab:ledger} lists all strategies, and Figure~\ref{fig:ledger} in the main text shows their $t$-statistics. Strategies 1 to 4 are the first four specifications of Table~\ref{tab:trade}. Strategies 5 to 22 use the book-to-market spread or an industry spread sorted on the regression duration, holding periods of 5, 10 or 20 days, and three position rules: the sign of the surprise, a position proportional to the surprise, and trading only after the largest third of surprises. Strategies 23 to 40 were specified after the main results were known. They include a strategy based on the loading of each industry on the slope of the Treasury curve (23 and 24), Chen's decile design (25 and 26), duration as a monthly characteristic (27 and 28), the return before the announcement \citep{lucca2015}, tests on employment report days, a stock-level duration net of beta times the market return (37 and 38), and cross-sectional regressions in the manner of \citet{fama1973}. The stock-level duration net of the market predicts the response at the next announcement (rank correlation 0.05, $t = 5.3$) but is unrelated to subsequent returns.
+
+\begin{table*}[t]
+\centering
+\caption{Returns of all trading strategies.}
+\label{tab:ledger}
+\footnotesize
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{rllrrlrrr}
+\toprule
+No. & Group & Strategy & $N$ & Mean & Unit & $t$ & Alpha $t$ & MDE \\
+\midrule
+1 & Main & Sort on Chen's duration, 5 days & 137 & 0.03 & per trade & 0.21 & 0.63 & 0.44 \\
+2 & Main & Sort on Chen's duration, 20 days & 137 & 0.11 & per trade & 0.36 & $-$0.05 & 0.84 \\
+3 & Main & Sort on regression duration, 5 days & 138 & 0.05 & per trade & 0.27 & $-$0.28 & 0.50 \\
+4 & Main & Sort on regression duration, 20 days & 138 & 0.08 & per trade & 0.27 & 0.39 & 0.89 \\
+\addlinespace
+5 & Variant & B/M spread, 5 days, signed & 162 & 0.10 & per trade & 0.35 & 0.13 & 0.80 \\
+6 & Variant & B/M spread, 5 days, proportional & 146 & 0.03 & per trade & 0.11 & 0.08 &  \\
+7 & Variant & B/M spread, 5 days, largest third & 40 & 0.24 & per trade & 0.48 & 0.98 & 1.38 \\
+8 & Variant & B/M spread, 10 days, signed & 162 & 0.09 & per trade & 0.23 & 0.13 & 1.10 \\
+9 & Variant & B/M spread, 10 days, proportional & 146 & 0.25 & per trade & 0.69 & 0.63 & 1.02 \\
+10 & Variant & B/M spread, 10 days, largest third & 40 & 0.63 & per trade & 1.08 & 1.05 & 1.65 \\
+11 & Variant & B/M spread, 20 days, signed & 162 & 0.64 & per trade & 0.93 & 0.61 & 1.95 \\
+12 & Variant & B/M spread, 20 days, proportional & 146 & 0.77 & per trade & 0.97 & 1.25 & 2.23 \\
+13 & Variant & B/M spread, 20 days, largest third & 40 & 1.74 & per trade & 1.00 & 1.06 & 4.89 \\
+14 & Variant & Industry spread, 5 days, signed & 138 & 0.05 & per trade & 0.29 & $-$0.25 & 0.51 \\
+15 & Variant & Industry spread, 5 days, proportional & 138 & $-$0.17 & per trade & $-$0.46 & $-$0.96 & 1.00 \\
+16 & Variant & Industry spread, 5 days, largest third & 38 & $-$0.04 & per trade & $-$0.10 & $-$0.11 &  \\
+17 & Variant & Industry spread, 10 days, signed & 138 & 0.10 & per trade & 0.47 & 0.66 & 0.59 \\
+18 & Variant & Industry spread, 10 days, proportional & 138 & $-$0.06 & per trade & $-$0.19 & $-$0.20 &  \\
+19 & Variant & Industry spread, 10 days, largest third & 38 & $-$0.03 & per trade & $-$0.07 & $-$0.08 &  \\
+20 & Variant & Industry spread, 20 days, signed & 138 & $-$0.02 & per trade & $-$0.08 & $-$0.12 &  \\
+21 & Variant & Industry spread, 20 days, proportional & 138 & $-$0.15 & per trade & $-$0.31 & $-$0.32 & 1.37 \\
+22 & Variant & Industry spread, 20 days, largest third & 38 & 0.02 & per trade & 0.04 & $-$0.52 &  \\
+\addlinespace
+23 & Further & Yield-curve slope, 5 days & 133 & 0.07 & per trade & 0.70 & 0.67 & 0.28 \\
+24 & Further & Yield-curve slope, 20 days & 133 & 0.01 & per trade & 0.07 & 0.16 &  \\
+25 & Further & Duration deciles, next month & 154 & $-$0.39 & per month & $-$1.60 & $-$1.70 & 0.68 \\
+26 & Further & Duration deciles, 1 to 21 days (best) & 137 & $-$0.39 & per trade & $-$1.40 & $-$1.20 & 0.78 \\
+27 & Further & Monthly characteristic, stocks & 242 & $-$0.32 & per month & $-$1.40 & $-$0.70 & 0.64 \\
+28 & Further & Monthly characteristic, industries & 207 & 0.01 & per month & 0.00 & 1.35 &  \\
+29 & Further & Pre-announcement return, stocks & 160 & $-$0.07 & per trade & $-$1.00 &  & 0.20 \\
+30 & Further & Pre-announcement return, industries & 138 & $-$0.13 & per trade & $-$2.30 &  & 0.16 \\
+31 & Further & Under-reaction, stocks (best) & 160 & 0.62 & per trade & 1.52 & 1.59 & 1.14 \\
+32 & Further & Under-reaction, industries (best) & 138 & $-$0.18 & per trade & $-$1.90 & $-$1.47 & 0.27 \\
+33 & Further & Alternative estimation windows (best) & 138 & 0.21 & per trade & 1.70 & 1.56 & 0.35 \\
+34 & Further & Employment report, days 1 to 20 & 166 & 0.22 & per trade & 0.70 & 0.32 & 0.88 \\
+35 & Further & Employment report, open to close & 191 & 0.02 & per trade & 0.30 &  & 0.15 \\
+36 & Further & Employment report, short window (best) & 191 & 0.10 & per trade & 2.50 &  & 0.12 \\
+37 & Further & Beta-neutral stock duration, next month & 154 & 0.19 & per month & 0.43 & $-$0.18 & 1.24 \\
+38 & Further & Beta-neutral stock duration, every month & 232 & 0.16 & per month & 0.43 & 0.59 & 1.04 \\
+39 & Further & Fama-MacBeth slope on Chen's duration & 232 & 0.08 & per month & 0.60 &  & 0.37 \\
+40 & Further & Fama-MacBeth slope, truncated duration & 235 & $-$0.26 & per month & $-$1.97 &  & 0.37 \\
+\bottomrule
+\end{tabular}
+\tabnotes{Mean returns before transaction costs, in percent per trade or per month. Alpha $t$ is the $t$-statistic of the alpha with respect to the five factors of \citet{fama2015} and momentum. It is not available for cross-sectional regressions and for strategies whose holding period ends within the trading day. MDE is the minimum detectable mean return from equation~\eqref{eq:mde}; it is omitted where the mean return is not available or the $t$-statistic is close to zero. Entries marked ``best'' report the largest $t$-statistic among several holding periods or estimation windows.}
+\end{table*}
+

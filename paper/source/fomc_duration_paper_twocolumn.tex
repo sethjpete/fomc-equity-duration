@@ -1,0 +1,57 @@
+% Effective Equity Duration and Post-FOMC Drift: two-column version (REVTeX 4.2)
+% Build: pdflatex, bibtex, pdflatex, pdflatex. Overleaf: pdfLaTeX compiler.
+% The text is in abstract.tex, sections.tex and appendix.tex.
+\documentclass[aps,prb,reprint,superscriptaddress,nofootinbib,floatfix,longbibliography,amsmath,amssymb]{revtex4-2}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+% \usepackage{newtxtext,newtxmath}  % uncomment for Times, as in the printed journal
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{booktabs,array}
+\usepackage{xcolor}
+\definecolor{linkblue}{RGB}{0,0,120}
+\usepackage[colorlinks=true,allcolors=linkblue]{hyperref}
+
+\graphicspath{{figures/}}
+\newcommand{\Dnet}{D^{\mathrm{net}}}
+\newcommand{\DC}{D^{C}}
+\newcommand{\tradecolsep}{2.6pt}
+\newcommand{\tabsize}{\footnotesize}
+\newcommand{\widefigwidth}{\textwidth}
+\newcommand{\twopanelwidth}{0.8\textwidth}
+\newcommand{\colfigwidth}{\columnwidth}
+\newcommand{\tabnotes}[1]{\par\vspace{0.5em}\noindent\begin{minipage}{\linewidth}\footnotesize\textit{Notes:} #1\end{minipage}}
+\newcommand{\appendixfloatnumbering}{}
+% pack the wide appendix tables from the top of the page
+\makeatletter
+\setlength{\@dblfptop}{0pt}\setlength{\@dblfpsep}{22pt}\setlength{\@dblfpbot}{0pt plus 1fil}
+\makeatother
+\renewcommand{\dblfloatpagefraction}{0.6}\renewcommand{\dbltopfraction}{0.9}\setcounter{dbltopnumber}{4}
+
+\begin{document}
+
+\title{Effective Equity Duration and Post-FOMC Drift:\\ A Replication and Extension of Chen (2022)}
+\author{Seth Peterson}
+\author{Kenzo Ota von Steun}
+\author{Grigorios Chatziandreou}
+\affiliation{Bendheim Center for Finance, Princeton University, Princeton, New Jersey 08544, USA}
+\date{December 2026}
+
+\begin{abstract}
+\input{abstract}
+\end{abstract}
+
+\maketitle
+
+\input{sections}
+
+\bibliography{references}
+
+\appendix
+\appendixfloatnumbering
+\raggedbottom
+\input{appendix}
+
+\end{document}
