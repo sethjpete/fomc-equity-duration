@@ -3,7 +3,7 @@
 "Effective Equity Duration and Post-FOMC Drift: A Replication and Extension of Chen (2022)",
 Seth Peterson, Kenzo Ota von Steun and Grigorios Chatziandreou, December 2026.
 
-- `fomc_duration_paper_twocolumn.pdf`: the paper, two-column layout (REVTeX 4.2), 15 pages.
+- `fomc_duration_paper_twocolumn.pdf`: the paper, two-column layout (REVTeX 4.2), 16 pages.
 - `Effective_Equity_Duration_and_Post-FOMC_Drift.pdf`: the earlier document that was already in this folder. Not changed.
 
 ## Source (`source/`)

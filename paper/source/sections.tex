@@ -1,9 +1,9 @@
 %=====================================================================
 \section{Introduction}
 
-The duration of an asset measures how strongly its price responds to a change in discount rates. For a bond it follows from the promised cash flows. For a stock it has to be inferred, because future cash flows are uncertain and often respond to the same news that moves interest rates. One strand of the literature constructs equity duration from cash-flow forecasts \citep{dechow2004,weber2018,goncalves2021,gormsen2023}. \citet{chen2022} instead reads duration directly from prices. Scheduled announcements of the Federal Open Market Committee (FOMC) are released at a known time, and within a narrow window the unexpected part of the decision is the dominant news \citep{kuttner2001,gurkaynak2005,bernanke2005}. The price change of a stock in that window, divided by the change in its discount rate, estimates its effective duration. Using 47 announcements between 1995 and 2016, Chen reports an average stock duration of 41 years and lower subsequent returns for stocks with long duration.
+The duration of an asset measures how strongly its price responds to a change in discount rates. For a bond it follows from the promised cash flows. For a stock it has to be inferred, because future cash flows are uncertain and often respond to the same news that moves interest rates. One strand of the literature constructs equity duration from cash-flow forecasts \citep{dechow2004,weber2018,goncalves2021,gormsen2023}. \citet{chen2022} instead reads duration directly from prices. Scheduled announcements of the Federal Open Market Committee (FOMC) are released at a known time, and within a narrow window the unexpected part of the decision is the dominant news \citep{kuttner2001,gurkaynak2005,bernanke2005}. The price change of a stock in that window, divided by the change in its discount rate, estimates its effective duration. Using 47 announcements between 1995 and 2016, Chen reports an average stock duration of 41 years and lower subsequent returns for stocks with long duration. If these estimates hold up, they give investors a direct measure of the exposure of each stock to monetary policy and a signal for expected returns.
 
-We rebuild Chen's estimator from intraday quotes, extend it to the 162 scheduled announcements between September 2003 and December 2023, and address three questions: how closely the published estimates can be reproduced, what drives the cross-section of the announcement response, and whether prices keep adjusting after the announcement in a way that an investor could exploit.
+We first replicate Chen's estimator from intraday quotes and ask how closely the published estimates can be reproduced. We then extend the analysis in four directions. The first is the sample. We cover the 162 scheduled announcements between September 2003 and December 2023, of which 137 are not among the 47 of the original paper. The second is the measurement. Next to Chen's ratio we estimate duration by a regression of returns on the policy surprise, which requires neither a beta nor an estimate of the expected market return, and we use it to examine what drives the cross-section of the announcement response and Chen's measure itself. The third is the horizon. We follow prices for 20 trading days after each announcement and ask whether they keep adjusting. The fourth is the use for investors. We test whether strategies that trade industries on their estimated duration after each announcement earn abnormal returns.
 
 The replication recovers 77\% of Chen's stock-announcement estimates, with a correlation of 0.36 between our values and the published ones. Aggregated to portfolios, the two sets of estimates rank portfolios similarly, with correlations between 0.37 and 0.81, while the levels differ by several years. The difference traces to one input, the change in the expected market return, which Chen obtains from a vector autoregression (VAR) whose output is not published. With the values of this input that the published estimates imply, the stock-level correlation rises to 0.89. We also show that discarding estimates outside the interval from 1 to 300 years selects on estimation noise and produces much of the reported relation between duration and firm size.
 
@@ -13,8 +13,10 @@ Beyond the announcement window the evidence is much weaker. The estimated market
 
 The paper adds to the evidence on the response of stock prices to monetary policy \citep{bernanke2005,nakamura2018,ozdagli2020} and on asset prices around FOMC announcements \citep{lucca2015,brooks2018,neuhierl2018}. By reporting every strategy we examined together with its statistical power, it follows the recommendations of the literature on multiple testing \citep{harvey2016}.
 
+The paper proceeds as follows. Section~\ref{sec:method} defines the duration measures, and Section~\ref{sec:data} describes the data and the main assumptions. Section~\ref{sec:rep} compares our replication with the published estimates. Sections~\ref{sec:window} to~\ref{sec:drift} contain the four extensions. Section~\ref{sec:noise} discusses robustness and limitations, Section~\ref{sec:invest} draws the implications for investors, and Section~\ref{sec:concl} concludes.
+
 %=====================================================================
-\section{Duration Measures}\label{sec:method}
+\section{Methodology}\label{sec:method}
 
 \subsection{Effective duration}
 
@@ -38,7 +40,7 @@ A simpler measure follows from a time-series regression. Let $r_{p,t}$ denote th
 \begin{equation}\label{eq:reg}
 r_{p,t} = a_p - D_p\, s_t + \varepsilon_{p,t}.
 \end{equation}
-It measures the percentage price change per percentage point of surprise and requires neither a beta nor an estimate of $\Delta ER^M_t$. To separate the response of a portfolio from its co-movement with the market, we add the market return $r^M_t$ in the same window,
+It measures the percentage price change per percentage point of surprise and requires neither a beta nor an estimate of $\Delta ER^M_t$. It also needs no truncation, because a regression slope is not a ratio of two noisy quantities. To separate the response of a portfolio from its co-movement with the market, we add the market return $r^M_t$ in the same window,
 \begin{equation}\label{eq:ctrl}
 r_{p,t} = a_p - \Dnet_p\, s_t + g_p\, r^M_t + \varepsilon_{p,t},
 \end{equation}
@@ -51,7 +53,7 @@ where $D_M$ is the regression duration of the market. The regression duration th
 To examine the days after the announcement, we replace the window return in equation~\eqref{eq:reg} by the cumulative return $R_{p,t}(h)$ from 30 minutes before the announcement to horizon $h$, which gives the horizon duration $D_p(h)$. Here $h=0$ denotes the end of the 40-minute window and $h = 1,\dots,20$ the close of the $h$-th trading day. We define the \emph{drift} as $D_p(20) - D_p(0)$.
 
 %=====================================================================
-\section{Data}\label{sec:data}
+\section{Data and Assumptions}\label{sec:data}
 
 The sample consists of the 162 scheduled FOMC announcements from September 16, 2003 to December 13, 2023. It begins with the NYSE Millisecond Trade and Quote (TAQ) database and ends with the last observation of the policy surprise series. Announcement-window returns are computed from quote midpoints in TAQ. Daily returns are from CRSP, accounting data from Compustat, and factor returns, size breakpoints and the 49 industry definitions \citep{fama1997} from Kenneth French's data library. Chen's stock-level estimates are taken from the author's website. The universe consists of common stocks on NYSE, AMEX and Nasdaq, with a median of 3,390 stocks per announcement. When we apply Chen's estimator, we follow the original paper in excluding financial firms, utilities and stocks below the 20th percentile of NYSE market capitalization.
 
@@ -62,6 +64,8 @@ Because the 40-minute return of a single stock is dominated by noise (Section~\r
 \mathrm{MDE} = \left(z_{0.975} + z_{0.80}\right) \mathrm{se} \approx 2.80\,\mathrm{se},
 \end{equation}
 the smallest true effect that a two-sided 5\% test detects with a probability of 80\%. Appendix~\ref{app:data} describes the construction of the variables.
+
+The analysis rests on three assumptions. First, within the 40-minute window the policy surprise is the dominant news and is not itself a response to stock prices, the standard identifying assumption in this literature \citep{kuttner2001,bernanke2005}. Second, the duration of a portfolio is treated as constant over the sample, so that all announcements can be pooled in one regression. Third, our version of Chen's estimator keeps its use of the CAPM for discount rates and adds the calibration of the expected market return described in Section~\ref{sec:rep}.
 
 %=====================================================================
 \section{Replication}\label{sec:rep}
@@ -116,7 +120,7 @@ with $9.75/k \approx 19$. Industry durations computed from equations~\eqref{eq:c
 %=====================================================================
 \section{The Announcement-Window Response}\label{sec:window}
 
-Figure~\ref{fig:mkt} plots the return of the value-weighted market in the announcement window against the policy surprise. The regression duration of the market on all 162 announcements is 5.2 years, with a standard error of 0.8 and an $R^2$ of 0.30. The estimate lies between 4.9 and 5.9 years when we drop the five largest surprises, drop the crisis years 2008, 2009 and 2020, or split the sample in 2008 (Appendix~\ref{app:rob}), and is consistent with \citet{bernanke2005}, who find in daily data that an unexpected cut of 25 basis points raises the market by about 1\%. It is not comparable with the 41 years that Chen reports, since that figure averages stock-level ratios whose denominator contains the market return itself.
+This section combines the first two extensions and applies the regression measure of equation~\eqref{eq:reg} to all 162 announcements. Figure~\ref{fig:mkt} plots the return of the value-weighted market in the announcement window against the policy surprise. The regression duration of the market on all 162 announcements is 5.2 years, with a standard error of 0.8 and an $R^2$ of 0.30. The estimate lies between 4.9 and 5.9 years when we drop the five largest surprises, drop the crisis years 2008, 2009 and 2020, or split the sample in 2008 (Appendix~\ref{app:rob}), and is consistent with \citet{bernanke2005}, who find in daily data that an unexpected cut of 25 basis points raises the market by about 1\%. It is not comparable with the 41 years that Chen reports, since that figure averages stock-level ratios whose denominator contains the market return itself.
 
 A duration of about five years is far below what a dividend discount model suggests. With a dividend yield of 2\%, the first factor in equation~\eqref{eq:deff} is 50 years. Three features of the estimate account for the gap. First, the surprise measures the expected path of short-term rates over about the next year, and the discount rates for distant cash flows move by less. The two-year Treasury yield changes by 0.72 per unit of surprise on the announcement day (Appendix~\ref{app:rob}), and long-term yields respond less than short-term yields \citep{gurkaynak2005}. Second, a tightening surprise often signals that the economy is stronger than investors had thought, which raises expected cash flows and offsets part of the effect of higher discount rates \citep{nakamura2018}. This is the second factor in equation~\eqref{eq:deff}. Third, prices may not have adjusted fully after 40 minutes, a possibility that Section~\ref{sec:drift} examines.
 
@@ -141,7 +145,7 @@ Firm characteristics explain little of this dispersion. Among decile portfolios,
 %=====================================================================
 \section{Market Beta and the Duration Measures}\label{sec:beta}
 
-This section quantifies how each measure loads on beta, removes the market component from the regression duration, and examines what remains. We apply Chen's estimator to all 162 announcements, with $\Delta ER^M_t$ from equation~\eqref{eq:calib} and the surprise in the nearest Eurodollar futures contract as $\Delta r^f_t$. The sample consists of the 40 industries for which Chen's measure is available on at least 24 announcements. Gold mining is an outlier on every measure and contains only about ten stocks, so we exclude it from the summary statistics and discuss it separately. Beta refers to the prior-year beta in the denominator of equation~\eqref{eq:chen}.
+This section takes the second extension further and asks why Chen's measure and the regression measure disagree. It quantifies how each measure loads on beta, removes the market component from the regression duration, and examines what remains. We apply Chen's estimator to all 162 announcements, with $\Delta ER^M_t$ from equation~\eqref{eq:calib} and the surprise in the nearest Eurodollar futures contract as $\Delta r^f_t$. The sample consists of the 40 industries for which Chen's measure is available on at least 24 announcements. Gold mining is an outlier on every measure and contains only about ten stocks, so we exclude it from the summary statistics and discuss it separately. Beta refers to the prior-year beta in the denominator of equation~\eqref{eq:chen}.
 
 \subsection{Loadings on market beta}
 
@@ -255,6 +259,8 @@ Taken together, the response of an industry to a policy surprise is well approxi
 %=====================================================================
 \section{Post-Announcement Drift and Trading Strategies}\label{sec:drift}
 
+The third and fourth extensions move beyond the announcement window. We first ask whether prices keep adjusting in the days after an announcement and then test whether duration can be traded on.
+
 \subsection{Horizon durations}
 
 Treasury yields continue to move in the direction of a policy surprise for several days after FOMC announcements \citep{brooks2018}, and the stock market drifts in the same direction for weeks \citep{neuhierl2018}. If individual stocks behave similarly, a 40-minute duration understates their sensitivity to interest rates. Figure~\ref{fig:dh} shows the market duration by horizon. The estimate is 5.2 years in the window (standard error 0.8), 6.2 at the close of the announcement day (2.2), 11.2 after one day (2.8), 3.6 after five days (3.9) and 13.3 after 20 days (7.9).
@@ -327,9 +333,11 @@ In addition to the first four specifications in Table~\ref{tab:trade}, we examin
 Two of these tests deserve mention. The first replicates the return spread that Chen reports. Sorting stocks into deciles on Chen's duration at each announcement, the value-weighted return of the highest decile in the following month is 0.39\% below that of the lowest ($t = -1.57$), with an alpha of $-0.49\%$ ($t = -1.70$). The sign agrees with Chen's $-1.04\%$ per month, but the magnitude is less than half (Appendix~\ref{app:deciles}). The second uses the monthly employment report, the most important scheduled release for interest rates apart from FOMC announcements. On 193 report days, the return of industries with high Chen duration relative to those with low Chen duration is negatively related to the change in the two-year Treasury yield ($t = -2.9$), which by itself would suggest that the ranking captures exposure to interest rates. The relation weakens to $t = -1.5$ once the market return of the same day is included, and the spread has a strongly negative market beta ($t = -9.3$). As in Section~\ref{sec:beta}, most of the result reflects the low beta of the industries that Chen's measure ranks highest.
 
 %=====================================================================
-\section{Estimation Noise}\label{sec:noise}
+\section{Robustness and Limitations}\label{sec:noise}
 
-The contrast between a precisely estimated announcement response and the absence of return predictability is related to the noise in the duration estimates. We divide the announcements into odd-numbered and even-numbered ones, estimate each measure on the two halves, and compute the correlation between the halves across stocks or industries. If each announcement provides an independent noisy observation of a fixed quantity, the share of signal in an average over $n$ announcements is \citep{spearman1910,brown1910}
+The main results hold up under the checks we ran. The market duration in the window lies between 4.9 and 5.9 years in every subsample, the correlations across industries are similar when the two measures are estimated on different halves of the announcements, the calibration of the expected market return affects levels but leaves rankings almost unchanged, and the trading results are the same for every sort, holding period and subsample (Appendices~\ref{app:erm},~\ref{app:rob} and~\ref{app:strategies}). The results beyond the announcement window are the least robust: the 20-day market duration varies between 9 and 22 years across subsamples.
+
+The main limitation is estimation noise. The contrast between a precisely estimated announcement response and the absence of return predictability is related to the noise in the duration estimates. We divide the announcements into odd-numbered and even-numbered ones, estimate each measure on the two halves, and compute the correlation between the halves across stocks or industries. If each announcement provides an independent noisy observation of a fixed quantity, the share of signal in an average over $n$ announcements is \citep{spearman1910,brown1910}
 \begin{equation}\label{eq:sb}
 \rho_n = \frac{n\,\rho_1}{1+(n-1)\,\rho_1},
 \end{equation}
@@ -360,6 +368,13 @@ Regression & 0.83 & 0.06 & 17 & \\
 
 Table~\ref{tab:noise} shows that a single announcement contains about 3\% signal for Chen's measure, for stocks and for industries. This is not a consequence of our calibration of $\Delta ER^M_t$: Chen's published estimates have a rank correlation of 0.08 from one announcement to the next, the same as ours. The noise originates in the 40-minute returns of individual stocks. Averaging reduces it slowly. With $\rho_1 = 0.03$, an average over the 24 announcements available when the strategy starts contains about 43\% signal, and an average over all 162 about 83\%. For the regression duration of a single stock, more than 200 announcements would be required to reach 50\%. Industry averages are sufficiently reliable to sort on, but for the regression duration most of this reliability comes from beta: excluding gold mining, the split-half correlation across industries declines from 0.66 to 0.23 once the effect of beta is removed. The same noise accounts for the low stock-level correlation in the replication and for the strong effect of the truncation rule.
 
+Two further limitations should be kept in mind. Our conclusions about Chen's measure rest on rankings, since the level depends on the calibration in equation~\eqref{eq:calib}, and the number of announcements limits the precision of all results beyond the window.
+
+%=====================================================================
+\section{Implications for Investors}\label{sec:invest}
+
+Three implications follow. First, for risk management, the exposure of a stock portfolio to a monetary policy surprise can be read from its market beta. An industry responds by about its beta times the 5.2 years of the market, so a market hedge scaled by beta removes most of the exposure around announcements, and a separate duration hedge adds little. Gold mining is the main exception. Second, duration estimated from announcement returns is not a signal for selecting stocks. Sorts on Chen's measure, on the regression measure and on the duration net of the market earn no abnormal return after announcements, and an investor who sorts on Chen's measure mostly holds industries with a low beta. Third, the response of prices beyond the announcement day is uncertain. The point estimates suggest that the market keeps moving in the direction of the surprise, but 20 years of announcements cannot establish it, so strategies that rely on this drift rest on weak evidence.
+
 %=====================================================================
 \section{Conclusion}\label{sec:concl}
 
@@ -367,9 +382,9 @@ We replicate the estimator of effective equity duration of \citet{chen2022} and 
 
 The response of stock prices to policy surprises in the 40-minute window is precisely estimated at 5.2 years for the market. Most of the variation across industries is explained by market beta. Chen's measure decreases with beta, mainly because betas revert toward one, while the regression measure increases with it. Net of the market the two measures are positively related, but the remaining differences are small, and with the exception of gold mining we cannot reject that industry durations are equal. Beyond the window, 162 announcements are too few to determine whether prices continue to adjust, and duration-sorted strategies earn no abnormal return.
 
-For investors, announcement-window durations are more useful for measuring risk than for predicting returns. The exposure of an industry to a policy surprise is close to its beta times the duration of the market, so a market hedge scaled by beta removes most of it.
+For investors, announcement-window durations are therefore more useful for measuring risk than for predicting returns.
 
-Two limitations should be kept in mind. Our conclusions about Chen's measure rest on rankings, since the level depends on the calibration in equation~\eqref{eq:calib}, and the number of announcements limits the precision of all results beyond the window. Access to the original series for the expected market return would settle the question of levels, and pooling FOMC announcements with other scheduled releases that move interest rates would allow sharper tests of the duration net of the market.
+Two directions for further research follow from the limitations of our analysis. Access to the original series for the expected market return would settle the level of Chen's estimates. Pooling FOMC announcements with other scheduled releases that move interest rates, with the market return as a control, would allow sharper tests of the duration net of the market and of the drift.
 
 \section*{Code Availability}
 
